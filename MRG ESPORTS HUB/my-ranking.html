@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY RANKING | MRG ESPORTS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 16px;
+      background: #080808;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 950px;
+      margin: auto;
+    }
+
+    .back {
+      display: inline-block;
+      color: #ff3434;
+      text-decoration: none;
+      margin-bottom: 25px;
+    }
+
+    h1 {
+      text-align: center;
+      color: #ff3030;
+      letter-spacing: 3px;
+    }
+
+   .subtitle {
+  text-align: center;
+  color: #999;
+  margin-bottom: 15px;
+}
+
+.ranking-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.ranking-heading .subtitle {
+  margin: 0;
+}
+
+#historyBtn {
+  background: #1b1b1b;
+  color: #ff3838;
+  border: 1px solid #a51c1c;
+  border-radius: 7px;
+  padding: 10px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#historyBtn:hover {
+  background: #ff3030;
+  color: white;
+}
+
+#historyPanel {
+  text-align: center;
+  margin-bottom: 25px;
+}
+
+#historyMonth {
+  background: #171717;
+  color: white;
+  border: 1px solid #a51c1c;
+  border-radius: 7px;
+  padding: 12px;
+  width: 220px;
+  max-width: 100%;
+}
+    .section {
+      margin-top: 30px;
+    }
+
+    .section h2 {
+      color: #ff3838;
+      border-bottom: 1px solid #8d1717;
+      padding-bottom: 10px;
+    }
+
+    .ranking-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .ranking-card {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 12px;
+      padding: 15px;
+    }
+
+    .ranking-card.my-rank {
+      border: 1px solid #ff3030;
+      box-shadow: 0 0 10px #ff3030,
+                  0 0 25px #a90000;
+      background: #241010;
+    }
+
+    .rank-number {
+      color: #ff3838;
+      font-size: 21px;
+      font-weight: bold;
+      min-width: 42px;
+    }
+
+    .player-photo {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid #ff3030;
+    }
+
+    .player-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .player-info h3 {
+      margin: 0 0 5px;
+      overflow-wrap: anywhere;
+    }
+
+    .player-info p {
+      margin: 0;
+      color: #999;
+      font-size: 12px;
+    }
+
+    .player-stats {
+      color: #ddd;
+      font-size: 12px;
+      text-align: right;
+      line-height: 1.7;
+    }
+
+    .mine {
+      color: #ff4545;
+      font-size: 10px;
+      font-weight: bold;
+    }
+
+    .podium {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .podium-card {
+      background: #171717;
+      border: 1px solid #444;
+      border-radius: 12px;
+      padding: 15px 8px;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .podium-card.my-rank {
+      border: 1px solid #ff3030;
+      box-shadow: 0 0 12px #ff3030;
+      background: #241010;
+    }
+
+    .podium-card img {
+      width: 55px;
+      height: 55px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .podium-card h3 {
+      font-size: 13px;
+      margin: 10px 0;
+    }
+
+    .podium-card p {
+      font-size: 11px;
+      color: #bbb;
+      margin: 5px 0;
+    }
+
+    .message {
+      text-align: center;
+      color: #aaa;
+      padding: 20px;
+    }
+
+    @media(max-width: 550px) {
+      body {
+        padding: 18px 10px;
+      }
+
+      .podium {
+        gap: 6px;
+      }
+
+      .podium-card {
+        padding: 12px 5px;
+      }
+
+      .player-stats {
+        font-size: 10px;
+      }
+
+      .ranking-card {
+        padding: 12px 8px;
+        gap: 8px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <a href="index.html" class="back">← BACK TO HOME</a>
+
+    <h1>MY RANKING</h1>
+
+<div class="ranking-heading">
+  <p class="subtitle" id="monthTitle">
+    MONTHLY PLAYER RANKING
+  </p>
+
+  <button type="button" id="historyBtn">
+    <span>◷</span> HISTORY
+  </button>
+</div>
+
+<div id="historyPanel" style="display:none;">
+  <select id="historyMonth">
+    <option value="">SELECT MONTH</option>
+  </select>
+</div>
+
+    <div id="pageMessage" class="message">Memuatkan ranking...</div>
+
+    <section class="section">
+      <h2> MOBILE RANKING</h2>
+      <div id="mobilePodium" class="podium"></div>
+      <div id="mobileRanking" class="ranking-list"></div>
+    </section>
+
+    <section class="section">
+      <h2> CONSOLE RANKING</h2>
+      <div id="consolePodium" class="podium"></div>
+      <div id="consoleRanking" class="ranking-list"></div>
+    </section>
+  </div>
+
+  <script type="module">
+    import { supabase } from './supabase.js';
+
+    async function loadMyRanking() {
+      const message = document.getElementById('pageMessage');
+
+      const { data: { user }, error: authError } =
+        await supabase.auth.getUser();
+
+      if (authError || !user) {
+        window.location.href = 'index.html';
+        return;
+      }
+
+      const { data: profile, error: profileError } =
+        await supabase
+          .from('profiles')
+          .select('role, player_name')
+          .eq('id', user.id)
+          .single();
+
+      if (profileError || !profile || profile.role !== 'player') {
+        message.textContent = 'Akses pemain tidak dibenarkan.';
+        return;
+      }
+
+   const { data: myPlayer, error: playerError } =
+  await supabase
+    .from('players')
+    .select('id, player_name')
+    .ilike('player_name', profile.player_name.trim())
+    .maybeSingle();
+
+if (playerError) {
+  message.textContent = 'Ralat mencari pemain: ' + playerError.message;
+  return;
+}
+
+      const today = new Date();
+      const monthStart =
+        today.getFullYear() + '-' +
+        String(today.getMonth() + 1).padStart(2, '0') +
+        '-01';
+
+      document.getElementById('monthTitle').textContent =
+        today.toLocaleDateString('en-MY', {
+          month: 'long',
+          year: 'numeric'
+        }).toUpperCase() + ' RANKING';
+
+      // AMBIL SEMUA PEMAIN
+const { data: allPlayers, error: playersError } = await supabase
+  .from('players')
+  .select('id, player_name, ign, platform, photo_url');
+
+if (playersError) {
+  message.textContent = 'Ralat pemain: ' + playersError.message;
+  return;
+}
+
+// AMBIL STATISTIK BULANAN
+const { data: monthlyData, error: rankingError } = await supabase
+  .from('monthly_player_rankings')
+  .select('*')
+  .eq('month_start', monthStart);
+
+if (rankingError) {
+  message.textContent = 'Ralat ranking: ' + rankingError.message;
+  return;
+}
+
+// GABUNGKAN SEMUA PEMAIN DENGAN STATISTIK
+let data = (allPlayers || []).map(player => {
+  const stats = (monthlyData || []).find(
+    item => item.player_record_id === player.id
+  );
+
+  return {
+    player_record_id: player.id,
+    player_name: player.player_name,
+    ign: player.ign,
+    platform: player.platform,
+    wins: stats ? stats.wins : 0,
+    losses: stats ? stats.losses : 0,
+    draws: stats ? stats.draws : 0,
+    win_rate: stats ? stats.win_rate : 0,
+    photo_url: player.photo_url
+  };
+});
+
+console.log('MRG ALL PLAYERS:', data);
+
+// Kenal pasti pemain yang sedang login
+const myPlayerId = myPlayer ? myPlayer.id : null;
+
+const photoMap = {};
+(data || []).forEach(player => {
+  photoMap[player.player_record_id] = player.photo_url;
+});
+
+      function render(platform, podiumId, rankingId) {
+        const podium = document.getElementById(podiumId);
+        const ranking = document.getElementById(rankingId);
+
+        podium.innerHTML = '';
+        ranking.innerHTML = '';
+
+        const list = (data || [])
+          .filter(p => p.platform === platform)
+          .sort((a, b) =>
+            Number(b.wins || 0) - Number(a.wins || 0) ||
+            Number(b.win_rate || 0) - Number(a.win_rate || 0) ||
+            Number(a.losses || 0) - Number(b.losses || 0)
+          );
+
+        list.forEach((player, index) => {
+          const isMe = myPlayerId !== null &&
+             player.player_record_id === myPlayerId;
+          const rank = index + 1;
+          const stats =
+            `${player.wins || 0} W | ${player.losses || 0} L | ` +
+            `${player.draws || 0} D | ${Number(player.win_rate || 0).toFixed(1)}% WR`;
+
+          if (rank <= 3) {
+            const card = document.createElement('div');
+            card.className = 'podium-card' + (isMe ? ' my-rank' : '');
+
+            if (photoMap[player.player_record_id]) {
+              const img = document.createElement('img');
+              img.src = photoMap[player.player_record_id];
+              img.alt = player.ign || 'Player';
+              card.appendChild(img);
+            }
+
+            const name = document.createElement('h3');
+            name.textContent = (rank === 1 ? '🥇 ' :
+              rank === 2 ? '🥈 ' : '🥉 ') + (player.ign || 'Unknown');
+            card.appendChild(name);
+
+            const position = document.createElement('p');
+            position.textContent = 'RANK #' + rank;
+            card.appendChild(position);
+
+            const detail = document.createElement('p');
+            detail.textContent = stats;
+            card.appendChild(detail);
+
+            if (isMe) {
+              const tag = document.createElement('p');
+              tag.className = 'mine';
+              tag.textContent = '✦ YOUR RANK';
+              card.appendChild(tag);
+            }
+
+            podium.appendChild(card);
+          } else {
+            const card = document.createElement('div');
+            card.className = 'ranking-card' + (isMe ? ' my-rank' : '');
+
+            const number = document.createElement('div');
+            number.className = 'rank-number';
+            number.textContent = '#' + rank;
+            card.appendChild(number);
+
+            if (photoMap[player.player_record_id]) {
+              const img = document.createElement('img');
+              img.src = photoMap[player.player_record_id];
+              img.alt = player.ign || 'Player';
+              img.className = 'player-photo';
+              card.appendChild(img);
+            }
+
+            const info = document.createElement('div');
+            info.className = 'player-info';
+
+            const name = document.createElement('h3');
+            name.textContent = player.ign || 'Unknown Player';
+            info.appendChild(name);
+
+            const platformText = document.createElement('p');
+            platformText.textContent = platform;
+            info.appendChild(platformText);
+
+            if (isMe) {
+              const tag = document.createElement('p');
+              tag.className = 'mine';
+              tag.textContent = '✦ YOUR RANK';
+              info.appendChild(tag);
+            }
+
+            card.appendChild(info);
+
+            const statsBox = document.createElement('div');
+            statsBox.className = 'player-stats';
+            statsBox.textContent = stats;
+            card.appendChild(statsBox);
+
+            ranking.appendChild(card);
+          }
+        });
+
+        if (list.length === 0) {
+          podium.innerHTML =
+            '<p class="message">Belum ada Top 3.</p>';
+          ranking.innerHTML =
+            '<p class="message">Tiada ranking ' + platform + ' bulan ini.</p>';
+        }
+      }
+
+  // RANKING HISTORY BUTTON
+      const historyBtn = document.getElementById('historyBtn');
+      const historyPanel = document.getElementById('historyPanel');
+      const historyMonth = document.getElementById('historyMonth');
+
+      historyBtn.addEventListener('click', () => {
+        historyPanel.style.display =
+          historyPanel.style.display === 'none' ? 'block' : 'none';
+      });
+
+// SENARAI JANUARY HINGGA DECEMBER
+      const currentYear = 2027;
+
+      const monthNames = [
+        'JANUARY', 'FEBRUARY', 'MARCH',
+        'APRIL', 'MAY', 'JUNE',
+        'JULY', 'AUGUST', 'SEPTEMBER',
+        'OCTOBER', 'NOVEMBER', 'DECEMBER'
+      ];
+
+      monthNames.forEach((month, index) => {
+        const option = document.createElement('option');
+
+        const monthNumber = String(index + 1).padStart(2, '0');
+
+        option.value = `${currentYear}-${monthNumber}-01`;
+        option.textContent = `${month} ${currentYear}`;
+
+        historyMonth.appendChild(option);
+      });
+
+      // PILIH BULAN SEJARAH
+      historyMonth.addEventListener('change', async () => {
+        const selectedMonth = historyMonth.value;
+
+        if (!selectedMonth) return;
+
+        message.textContent = 'Memuatkan sejarah ranking...';
+
+        const { data: selectedData, error: selectedError } =
+          await supabase
+            .from('monthly_player_rankings')
+            .select('*')
+            .eq('month_start', selectedMonth);
+
+        if (selectedError) {
+          message.textContent =
+            'Ralat: ' + selectedError.message;
+          return;
+        }
+
+        data = (allPlayers || []).map(player => {
+          const stats = (selectedData || []).find(
+            item => item.player_record_id === player.id
+          );
+
+          return {
+            player_record_id: player.id,
+            player_name: player.player_name,
+            ign: player.ign,
+            platform: player.platform,
+            wins: stats ? stats.wins : 0,
+            losses: stats ? stats.losses : 0,
+            draws: stats ? stats.draws : 0,
+            win_rate: stats ? stats.win_rate : 0,
+            photo_url: player.photo_url
+          };
+        });
+
+        const selectedDate = new Date(selectedMonth + 'T00:00:00');
+
+        document.getElementById('monthTitle').textContent =
+          selectedDate.toLocaleDateString('en-MY', {
+            month: 'long',
+            year: 'numeric'
+          }).toUpperCase() + ' RANKING';
+
+        render('Mobile', 'mobilePodium', 'mobileRanking');
+        render('Console', 'consolePodium', 'consoleRanking');
+
+        const myRecord = data.find(
+          p => p.player_record_id === myPlayerId
+        );
+
+        message.textContent = myRecord
+          ? 'Ranking anda: ' + myRecord.platform + ' | ' + myRecord.ign
+          : 'Rekod pemain anda tidak ditemui.';
+      });
+
+  const myRecord = (data || []).find(
+  p => p.player_record_id === myPlayerId
+);
+
+if (myRecord) {
+  message.textContent =
+    'Ranking anda: ' + myRecord.platform +
+    ' | ' + myRecord.ign;
+} else {
+  message.textContent =
+    'Rekod pemain anda tidak ditemui.';
+}
+    }
+
+    loadMyRanking();
+  </script>
+</body>
+</html>

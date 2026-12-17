@@ -1792,6 +1792,131 @@ box-shadow: 0 4px 15px #e5092530;}
   border-bottom: 2px solid #e50925;
 }
 
+/* =====================================
+   MRG ELITE OFFICIAL CHALLENGE PANEL
+===================================== */
+
+.friendly-match-card .friendly-challenge-status {
+  position: relative !important;
+  display: grid !important;
+  grid-template-columns: 68px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 20px !important;
+  padding: 25px 28px !important;
+  margin-bottom: 35px !important;
+
+  background:
+    linear-gradient(115deg, rgba(110,10,28,.35), transparent 45%),
+    linear-gradient(145deg, #202027, #0b0b10 80%) !important;
+
+  border: 1px solid rgba(190,190,205,.35) !important;
+  border-left: 4px solid #ed1b36 !important;
+  border-radius: 15px !important;
+
+  box-shadow:
+    0 15px 40px rgba(0,0,0,.5),
+    0 0 25px rgba(237,27,54,.12),
+    inset 0 1px 0 rgba(255,255,255,.09) !important;
+
+  overflow: hidden;
+}
+
+.friendly-match-card .friendly-challenge-status::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 15%;
+  width: 70%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff5368, transparent);
+}
+
+.friendly-match-card .challenge-status-icon {
+  width: 65px !important;
+  height: 65px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+
+  background: linear-gradient(145deg, #48101d, #160b10) !important;
+  border: 1px solid rgba(255,75,100,.65) !important;
+  border-radius: 13px !important;
+
+  color: #ff5368 !important;
+  font-size: 31px !important;
+
+  box-shadow:
+    0 0 20px rgba(237,27,54,.2),
+    inset 0 0 15px rgba(237,27,54,.1);
+}
+
+.friendly-match-card .challenge-status-text {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 7px !important;
+}
+
+.friendly-match-card .challenge-status-text span {
+  color: #ff5368 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 3px !important;
+}
+
+.friendly-match-card .challenge-status-text strong {
+  color: #ffffff !important;
+  font-size: 19px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+  text-shadow: 0 0 15px rgba(255,255,255,.12);
+}
+
+.friendly-match-card .challenge-status-text small {
+  color: #a9a9b4 !important;
+  font-size: 9px !important;
+  font-weight: 700 !important;
+  letter-spacing: 1.5px !important;
+}
+
+.friendly-match-card .challenge-live {
+  display: flex !important;
+  align-items: center !important;
+  gap: 9px !important;
+
+  padding: 11px 16px !important;
+  border: 1px solid rgba(69,223,131,.35) !important;
+  border-radius: 30px !important;
+  background: rgba(69,223,131,.07) !important;
+
+  color: #8df0b0 !important;
+  font-size: 10px !important;
+  font-weight: 900 !important;
+  letter-spacing: 2px !important;
+}
+
+@media (max-width: 600px) {
+  .friendly-match-card .friendly-challenge-status {
+    grid-template-columns: 43px minmax(0,1fr) auto !important;
+    gap: 10px !important;
+    padding: 15px 10px !important;
+  }
+
+  .friendly-match-card .challenge-status-icon {
+    width: 42px !important;
+    height: 42px !important;
+    font-size: 21px !important;
+  }
+
+  .friendly-match-card .challenge-status-text strong {
+    font-size: 11px !important;
+  }
+
+  .friendly-match-card .challenge-live {
+    padding: 7px 9px !important;
+    font-size: 8px !important;
+  }
+}
+
 /* MRG RED GLOW EFFECT */
 .mrg-hero::before {
   content: "";
@@ -2318,6 +2443,784 @@ box-shadow: 0 4px 15px #e5092530;}
   }
 }
 
+/* MRG PREMIUM RANKING HISTORY */
+.ranking-history-control {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 25px auto 35px;
+}
+
+#historyBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-width: 235px;
+  padding: 15px 22px;
+  background: linear-gradient(135deg, #24242b, #09090d 65%);
+  color: #f5f5f5;
+  border: 1px solid #a51c32;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+  cursor: pointer;
+  box-shadow:
+    0 5px 18px rgba(0,0,0,.5),
+    0 0 15px rgba(229,9,37,.15);
+  transition: .3s ease;
+}
+
+#historyBtn:hover {
+  color: #ff4055;
+  border-color: #ff3048;
+  box-shadow: 0 0 22px rgba(229,9,37,.4);
+  transform: translateY(-3px);
+}
+
+.history-icon {
+  color: #ff3048;
+  font-size: 21px;
+}
+
+.history-arrow {
+  color: #ff3048;
+  font-size: 17px;
+  transition: .3s ease;
+}
+
+#historyBtn:hover .history-arrow {
+  transform: translateY(3px);
+}
+#historyMonth {
+  padding: 14px 16px;
+  min-width: 190px;
+  background: #101015;
+  color: #ffffff;
+  border: 1px solid #a51c32;
+  border-radius: 9px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  color-scheme: dark;
+}
+
+#historyMonth option {
+  background: #101015;
+  color: #ffffff;
+  padding: 12px;
+}
+
+#historyMonth option:checked {
+  background: #a51c32;
+  color: #ffffff;
+}
+
+@media (max-width: 550px) {
+  .ranking-history-control {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  #historyBtn,
+  #historyMonth {
+    width: 100%;
+    max-width: 280px;
+  }
+}
+
+/* =================================
+   MRG PREMIUM FRIENDLY MATCH
+================================= */
+
+.friendly-match-section {
+  position: relative;
+  padding: 90px 20px;
+  background:
+    radial-gradient(ellipse at top, rgba(160, 15, 35, 0.16), transparent 55%),
+    linear-gradient(180deg, #09090d, #111116 55%, #08080c);
+  overflow: hidden;
+}
+
+.friendly-match-header {
+  text-align: center;
+  margin: 0 auto 40px;
+}
+
+.friendly-match-header > span {
+  color: #ff3048;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 4px;
+}
+
+.friendly-match-header h2 {
+  color: #fff;
+  font-size: clamp(32px, 5vw, 54px);
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin: 15px 0 10px;
+}
+
+.friendly-match-header h2 strong {
+  color: #ed1b36;
+  text-shadow: 0 0 22px rgba(237, 27, 54, .5);
+}
+
+.friendly-match-header p {
+  color: #999;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.friendly-match-card {
+  max-width: 650px;
+  margin: auto;
+  padding: 35px;
+  background: linear-gradient(145deg, #1b1b22, #0a0a0e 70%);
+  border: 1px solid rgba(220, 220, 230, .18);
+  border-top: 2px solid #d71936;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,.55),
+              0 0 30px rgba(215,25,54,.10);
+}
+
+.friendly-match-badge {
+  text-align: center;
+  color: #ff4055;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+}
+
+#friendlyMatchForm {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+#friendlyMatchForm label {
+  color: #c9c9d0;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  margin-top: 10px;
+}
+
+#friendlyMatchForm input,
+#friendlyMatchForm select,
+#friendlyMatchForm textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 14px 15px;
+  background: #0c0c11;
+  color: #fff;
+  border: 1px solid #34343e;
+  border-radius: 8px;
+  font-size: 14px;
+  outline: none;
+  transition: .3s ease;
+}
+
+#friendlyMatchForm input:focus,
+#friendlyMatchForm select:focus,
+#friendlyMatchForm textarea:focus {
+  border-color: #ed1b36;
+  box-shadow: 0 0 12px rgba(237,27,54,.2);
+}
+
+#friendlyMatchForm select option {
+  background: #101015;
+  color: white;
+}
+
+#friendlyMatchForm textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.friendly-submit-btn {
+  margin-top: 18px;
+  padding: 16px;
+  background: linear-gradient(100deg, #a90f27, #ed1b36, #a90f27);
+  color: white;
+  border: 1px solid #ff5368;
+  border-radius: 9px;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.friendly-submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 0 25px rgba(237,27,54,.4);
+}
+
+.friendly-submit-btn span {
+  margin-left: 10px;
+  font-size: 17px;
+}
+
+.friendly-note {
+  color: #777;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 10px;
+}
+
+@media (max-width: 600px) {
+  .friendly-match-section {
+    padding: 65px 15px;
+  }
+
+  .friendly-match-card {
+    padding: 24px 18px;
+  }
+
+  .friendly-match-header > span {
+    letter-spacing: 2px;
+    font-size: 9px;
+  }
+
+  .friendly-match-header p {
+    letter-spacing: 1.5px;
+  }
+}
+
+/* MRG CHALLENGE STATUS - DESKTOP FIX */
+
+@media (min-width: 601px) {
+  .friendly-match-card .friendly-challenge-status {
+    display: grid !important;
+    grid-template-columns: 60px minmax(0, 1fr) auto !important;
+    align-items: center !important;
+    gap: 18px !important;
+    padding: 24px !important;
+    min-height: 105px;
+    border-radius: 14px !important;
+    background: linear-gradient(120deg, #251019, #101015) !important;
+  }
+
+  .friendly-match-card .challenge-status-icon {
+    width: 55px !important;
+    height: 55px !important;
+    margin: 0 !important;
+  }
+
+  .friendly-match-card .challenge-status-text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 7px !important;
+    min-width: 0;
+  }
+
+  .friendly-match-card .challenge-status-text span,
+  .friendly-match-card .challenge-status-text strong,
+  .friendly-match-card .challenge-status-text small {
+    display: block !important;
+    white-space: normal !important;
+    line-height: 1.5 !important;
+  }
+
+  .friendly-match-card .challenge-status-text strong {
+    font-size: 16px !important;
+  }
+
+  .friendly-match-card .challenge-live {
+    margin-left: 0 !important;
+    white-space: nowrap;
+    padding: 9px 13px;
+  }
+}
+
+/* =====================================
+   MRG ELITE FRIENDLY MATCH EXPERIENCE
+===================================== */
+
+.friendly-match-section {
+  padding: 110px 20px;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(220, 15, 45, .20), transparent 50%),
+    radial-gradient(ellipse at 0% 100%, rgba(130, 130, 150, .08), transparent 45%),
+    linear-gradient(180deg, #07070a, #111116 50%, #07070a);
+}
+
+.friendly-match-header {
+  position: relative;
+  max-width: 850px;
+  margin-bottom: 55px;
+}
+
+.friendly-match-header > span {
+  display: inline-block;
+  padding: 9px 18px;
+  border: 1px solid rgba(237, 27, 54, .45);
+  border-radius: 30px;
+  background: rgba(237, 27, 54, .08);
+  color: #ff5368;
+  letter-spacing: 4px;
+  box-shadow: 0 0 20px rgba(237, 27, 54, .12);
+}
+
+.friendly-match-header h2 {
+  font-size: clamp(38px, 6vw, 68px);
+  letter-spacing: 3px;
+  text-shadow: 0 5px 25px rgba(0,0,0,.8);
+}
+
+.friendly-match-header h2 strong {
+  background: linear-gradient(120deg, #ff5368, #b80e2b, #ff9aa7);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 15px rgba(237,27,54,.35));
+}
+
+.friendly-match-header p {
+  color: #c1c1ca;
+  letter-spacing: 5px;
+  font-weight: 700;
+}
+
+.friendly-match-card {
+  position: relative;
+  max-width: 680px;
+  padding: 42px;
+  background:
+    linear-gradient(145deg, rgba(35,35,43,.96), rgba(9,9,14,.98));
+  border: 1px solid rgba(210,210,225,.24);
+  border-top: 2px solid #ed1b36;
+  border-radius: 20px;
+  box-shadow:
+    0 25px 80px rgba(0,0,0,.65),
+    0 0 35px rgba(237,27,54,.12),
+    inset 0 1px 0 rgba(255,255,255,.08);
+  overflow: hidden;
+}
+
+.friendly-match-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 12%;
+  width: 76%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ff5368, transparent);
+}
+
+.friendly-match-card::after {
+  content: "MRG";
+  position: absolute;
+  right: -15px;
+  bottom: -35px;
+  font-size: 130px;
+  font-weight: 1000;
+  letter-spacing: -8px;
+  color: rgba(255,255,255,.018);
+  pointer-events: none;
+}
+
+.friendly-match-badge {
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+  margin: 0 auto 30px;
+  padding: 12px 20px;
+  border: 1px solid rgba(255,65,90,.35);
+  border-radius: 8px;
+  background: rgba(180,10,35,.12);
+  color: #ff5368;
+  box-shadow: 0 0 20px rgba(237,27,54,.08);
+}
+
+#friendlyMatchForm {
+  position: relative;
+  z-index: 1;
+  gap: 13px;
+}
+
+#friendlyMatchForm label {
+  color: #e0e0e8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+#friendlyMatchForm input,
+#friendlyMatchForm select,
+#friendlyMatchForm textarea {
+  background: rgba(5,5,9,.8);
+  border: 1px solid #41414c;
+  border-radius: 10px;
+  padding: 16px;
+}
+
+#friendlyMatchForm input:hover,
+#friendlyMatchForm select:hover,
+#friendlyMatchForm textarea:hover {
+  border-color: #8d2638;
+}
+
+#friendlyMatchForm input:focus,
+#friendlyMatchForm select:focus,
+#friendlyMatchForm textarea:focus {
+  border-color: #ff4055;
+  box-shadow:
+    0 0 0 3px rgba(237,27,54,.09),
+    0 0 22px rgba(237,27,54,.15);
+}
+
+.friendly-submit-btn {
+  position: relative;
+  z-index: 2;
+  padding: 19px;
+  margin-top: 22px;
+  border: 1px solid rgba(255,160,170,.55);
+  border-radius: 10px;
+  background: linear-gradient(110deg, #870c21, #ed1b36 50%, #a20e29);
+  box-shadow:
+    0 8px 25px rgba(180,10,35,.28),
+    inset 0 1px 0 rgba(255,255,255,.18);
+  font-size: 13px;
+  letter-spacing: 2.5px;
+}
+
+.friendly-submit-btn:hover {
+  transform: translateY(-4px);
+  box-shadow:
+    0 12px 35px rgba(237,27,54,.4),
+    0 0 25px rgba(237,27,54,.2);
+}
+
+.friendly-note {
+  color: #a3a3ad;
+  letter-spacing: .4px;
+}
+
+@media (max-width: 600px) {
+  .friendly-match-section {
+    padding: 75px 15px;
+  }
+
+  .friendly-match-header {
+    margin-bottom: 35px;
+  }
+
+  .friendly-match-header h2 {
+    font-size: 36px;
+  }
+
+  .friendly-match-header p {
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .friendly-match-card {
+    padding: 28px 18px;
+    border-radius: 15px;
+  }
+
+  .friendly-match-badge {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
+  .friendly-submit-btn {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+  }
+
+  .friendly-challenge-status {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px;
+  margin-bottom: 30px;
+  background: linear-gradient(100deg, rgba(180,10,35,.16), rgba(255,255,255,.025));
+  border: 1px solid rgba(220,220,230,.15);
+  border-left: 3px solid #ed1b36;
+  border-radius: 10px;
+}
+
+.challenge-status-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  background: rgba(237,27,54,.14);
+  color: #ff5368;
+  font-size: 25px;
+  box-shadow: 0 0 20px rgba(237,27,54,.12);
+}
+
+.challenge-status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.challenge-status-text span {
+  color: #ff5368;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.challenge-status-text strong {
+  color: #fff;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.challenge-status-text small {
+  color: #999;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.challenge-live {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #8df0b0;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+
+.challenge-live span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #45df83;
+  box-shadow: 0 0 10px #45df83;
+}
+
+@media (max-width: 450px) {
+  .friendly-challenge-status {
+    gap: 10px;
+    padding: 13px 10px;
+  }
+
+  .challenge-status-text strong {
+    font-size: 11px;
+  }
+
+  .challenge-status-text small {
+    font-size: 8px;
+  }
+
+  .challenge-live {
+    font-size: 8px;
+  }
+
+/* MRG OFFICIAL CHALLENGE FRAME */
+
+.friendly-challenge-status {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  max-width: 100%;
+  padding: 22px;
+  margin-bottom: 30px;
+  background:
+    linear-gradient(135deg, rgba(120,10,28,.22), rgba(15,15,21,.98) 65%);
+  border: 1px solid rgba(210,210,220,.3);
+  border-left: 4px solid #ed1b36;
+  border-radius: 13px;
+  box-shadow:
+    0 12px 35px rgba(0,0,0,.4),
+    0 0 25px rgba(237,27,54,.12),
+    inset 0 0 20px rgba(255,255,255,.025);
+  overflow: hidden;
+}
+
+.friendly-challenge-status::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 35%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #ed1b36);
+}
+
+.challenge-status-icon {
+  width: 55px;
+  height: 55px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background: linear-gradient(145deg,#42101b,#171016);
+  border: 1px solid rgba(255,70,95,.5);
+  border-radius: 12px;
+  color: #ff5368;
+  font-size: 28px;
+  box-shadow: 0 0 20px rgba(237,27,54,.2);
+}
+
+.challenge-status-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.challenge-status-text span {
+  color: #ff5368;
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+}
+
+.challenge-status-text strong {
+  color: #fff;
+  font-size: 16px;
+  letter-spacing: 1.5px;
+}
+
+.challenge-status-text small {
+  color: #aaa;
+  font-size: 9px;
+  letter-spacing: 1.2px;
+}
+
+.challenge-live {
+  padding: 8px 11px;
+  border: 1px solid rgba(69,223,131,.3);
+  border-radius: 30px;
+  background: rgba(69,223,131,.07);
+}
+
+@media (max-width: 450px) {
+  .friendly-challenge-status {
+    padding: 15px 11px;
+    gap: 10px;
+  }
+
+  .challenge-status-icon {
+    width: 43px;
+    height: 43px;
+    font-size: 22px;
+  }
+
+  .challenge-status-text strong {
+    font-size: 11px;
+  }
+
+  .challenge-status-text small {
+    font-size: 7px;
+  }
+}
+
+/* FORCE MRG CHALLENGE STATUS FRAME */
+
+.friendly-match-card .friendly-challenge-status {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: nowrap !important;
+  gap: 15px !important;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px !important;
+  margin-bottom: 30px;
+  background: linear-gradient(120deg, #241018, #111116 75%) !important;
+  border: 1px solid #55515a !important;
+  border-left: 4px solid #ed1b36 !important;
+  border-radius: 13px !important;
+}
+
+.friendly-match-card .challenge-status-icon {
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 50px;
+  height: 50px;
+  background: #35101a !important;
+  border: 1px solid #ed1b36 !important;
+  border-radius: 10px;
+  color: #ff5368;
+  font-size: 25px;
+}
+
+.friendly-match-card .challenge-status-text {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1;
+  gap: 5px;
+  min-width: 0;
+}
+
+.friendly-match-card .challenge-status-text span,
+.friendly-match-card .challenge-status-text strong,
+.friendly-match-card .challenge-status-text small {
+  display: block !important;
+  margin: 0;
+}
+
+.friendly-match-card .challenge-status-text span {
+  color: #ff5368;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.friendly-match-card .challenge-status-text strong {
+  color: white;
+  font-size: 14px;
+}
+
+.friendly-match-card .challenge-status-text small {
+  color: #aaa;
+  font-size: 9px;
+}
+
+.friendly-match-card .challenge-live {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  flex-shrink: 0;
+  margin-left: auto;
+}
+
+@media (max-width: 500px) {
+  .friendly-match-card .friendly-challenge-status {
+    gap: 9px !important;
+    padding: 13px 9px !important;
+  }
+
+  .friendly-match-card .challenge-status-icon {
+    flex-basis: 38px;
+    height: 38px;
+    font-size: 19px;
+  }
+
+  .friendly-match-card .challenge-status-text strong {
+    font-size: 10px;
+  }
+
+  .friendly-match-card .challenge-status-text small {
+    font-size: 7px;
+  }
+
+  .friendly-match-card .challenge-live {
+    font-size: 8px;
+  }
+}
+
+}
+}
+
 </style><script>
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
@@ -2533,6 +3436,19 @@ window.addEventListener("load", function () {
     <span>MRG ESPORTS COMPETITIVE</span>
     <h2>LEADERBOARD</h2>
     <p>THE BEST PLAYERS. THE BEST RESULTS.</p>
+  </div>
+
+<!-- PREMIUM RANKING HISTORY -->
+  <div class="ranking-history-control">
+    <button type="button" id="historyBtn">
+      <span class="history-icon">◷</span>
+      RANKING HISTORY
+      <span class="history-arrow">⌄</span>
+    </button>
+
+    <select id="historyMonth" style="display:none;">
+      <option value="">SELECT MONTH</option>
+    </select>
   </div>
 
   <div class="home-ranking-grid">
@@ -2764,103 +3680,188 @@ card.addEventListener('click', (event) => {
 
 loadHomeRoster();
 
-// MRG HOMEPAGE RANKING
-async function loadHomeRanking() {
+// MRG HOMEPAGE MONTHLY RANKING
+async function loadHomeRanking(selectedMonth = null) {
   const mobileRanking = document.getElementById('homeMobileRanking');
   const consoleRanking = document.getElementById('homeConsoleRanking');
 
-  const { data: players, error } = await supabase
-    .from('players')
-    .select('ign, player_name, platform, photo_url, wins, losses, draws')
-    .order('wins', { ascending: false });
+  mobileRanking.textContent = 'Memuatkan ranking...';
+  consoleRanking.textContent = 'Memuatkan ranking...';
 
-  if (error) {
-    console.log('Home Ranking Error:', error.message);
+// TARIKH BULAN SEMASA ATAU BULAN PILIHAN
+const today = new Date();
+
+const monthStart = selectedMonth || (
+  today.getFullYear() + '-' +
+  String(today.getMonth() + 1).padStart(2, '0') +
+  '-01'
+);
+
+  // AMBIL SEMUA PEMAIN
+  const { data: players, error: playerError } = await supabase
+    .from('players')
+    .select('id, ign, player_name, platform, photo_url');
+
+  if (playerError) {
+    console.log('Home Players Error:', playerError.message);
+    mobileRanking.textContent = 'Gagal memuatkan pemain.';
+    consoleRanking.textContent = 'Gagal memuatkan pemain.';
+    return;
+  }
+
+  // AMBIL RANKING BULANAN
+  const { data: monthlyData, error: rankingError } = await supabase
+    .from('monthly_player_rankings')
+    .select('*')
+    .eq('month_start', monthStart);
+
+  if (rankingError) {
+    console.log('Home Ranking Error:', rankingError.message);
     mobileRanking.textContent = 'Gagal memuatkan ranking.';
     consoleRanking.textContent = 'Gagal memuatkan ranking.';
     return;
   }
 
+  // GABUNGKAN SEMUA PEMAIN DAN STATISTIK BULANAN
+  const allPlayers = (players || []).map(player => {
+    const stats = (monthlyData || []).find(
+      item => item.player_record_id === player.id
+    );
+
+    return {
+      ...player,
+      wins: stats ? Number(stats.wins || 0) : 0,
+      losses: stats ? Number(stats.losses || 0) : 0,
+      draws: stats ? Number(stats.draws || 0) : 0,
+      win_rate: stats ? Number(stats.win_rate || 0) : 0
+    };
+  });
+
   mobileRanking.innerHTML = '';
   consoleRanking.innerHTML = '';
 
-  const mobilePlayers = players.filter(p => p.platform === 'Mobile');
-  const consolePlayers = players.filter(p => p.platform === 'Console');
+  const mobilePlayers = allPlayers
+    .filter(p => p.platform === 'Mobile');
 
- function displayRanking(playerList, container) {
-  if (playerList.length === 0) {
-    container.textContent = 'Tiada pemain buat masa ini.';
-    return;
+  const consolePlayers = allPlayers
+    .filter(p => p.platform === 'Console');
+
+  function displayRanking(playerList, container) {
+    if (playerList.length === 0) {
+      container.textContent = 'Tiada pemain buat masa ini.';
+      return;
+    }
+
+    // SUSUNAN RANKING
+    playerList.sort((a, b) =>
+      b.wins - a.wins ||
+      b.win_rate - a.win_rate ||
+      a.losses - b.losses
+    );
+
+    // TOP 3 PODIUM
+    const podium = document.createElement('div');
+    podium.className = 'home-ranking-podium';
+
+    const topThree = playerList.slice(0, 3);
+
+    topThree.forEach((player, index) => {
+      const card = document.createElement('div');
+      card.className = 'home-podium-card podium-' + (index + 1);
+
+      const medal = document.createElement('span');
+      medal.className = 'home-podium-medal';
+      medal.textContent = ['🥇', '🥈', '🥉'][index];
+
+      const rank = document.createElement('span');
+      rank.className = 'home-podium-rank';
+      rank.textContent = 'TOP ' + (index + 1);
+
+      const photo = document.createElement('img');
+      photo.className = 'home-podium-photo';
+      photo.src = player.photo_url || 'mrg-logo.png';
+      photo.alt = player.ign || player.player_name || 'MRG Player';
+
+      const name = document.createElement('h4');
+      name.textContent = player.ign || player.player_name || 'Unknown';
+
+      const wins = document.createElement('p');
+      wins.textContent = player.wins + ' WINS';
+
+      card.appendChild(photo);
+      card.appendChild(medal);
+      card.appendChild(rank);
+      card.appendChild(name);
+      card.appendChild(wins);
+
+      podium.appendChild(card);
+    });
+
+    container.appendChild(podium);
+
+    // PEMAIN KEDUDUKAN #4 DAN KE BAWAH
+    playerList.slice(3).forEach((player, index) => {
+      const row = document.createElement('div');
+      row.className = 'home-ranking-row';
+
+      const rank = document.createElement('span');
+      rank.className = 'home-ranking-position';
+      rank.textContent = '#' + (index + 4);
+
+      const name = document.createElement('strong');
+      name.className = 'home-ranking-name';
+      name.textContent = player.ign || player.player_name || 'Unknown';
+
+      const wins = document.createElement('span');
+      wins.className = 'home-ranking-wins';
+      wins.textContent = player.wins + ' WINS';
+
+      row.appendChild(rank);
+      row.appendChild(name);
+      row.appendChild(wins);
+
+      container.appendChild(row);
+    });
   }
-
-  const podium = document.createElement('div');
-  podium.className = 'home-ranking-podium';
-
-  const topThree = playerList.slice(0, 3);
-
-  topThree.forEach((player, index) => {
-    const card = document.createElement('div');
-    card.className = 'home-podium-card podium-' + (index + 1);
-
-    const medal = document.createElement('span');
-    medal.className = 'home-podium-medal';
-    medal.textContent = ['🥇', '🥈', '🥉'][index];
-
-    const rank = document.createElement('span');
-    rank.className = 'home-podium-rank';
-    rank.textContent = 'TOP ' + (index + 1);
-
-    const photo = document.createElement('img');
-photo.className = 'home-podium-photo';
-console.log('PLAYER PHOTO:', player.ign, player.photo_url);
-photo.src = player.photo_url || 'mrg-logo.png';
-photo.alt = player.ign || player.player_name || 'MRG Player';
-
-card.appendChild(photo);
-
-    const name = document.createElement('h4');
-    name.textContent = player.ign || player.player_name || 'Unknown';
-
-    const wins = document.createElement('p');
-    wins.textContent = (Number(player.wins) || 0) + ' WINS';
-
-    card.appendChild(medal);
-    card.appendChild(rank);
-    card.appendChild(name);
-    card.appendChild(wins);
-
-    podium.appendChild(card);
-  });
-
-  container.appendChild(podium);
-
-  playerList.slice(3).forEach((player, index) => {
-    const row = document.createElement('div');
-    row.className = 'home-ranking-row';
-
-    const rank = document.createElement('span');
-    rank.className = 'home-ranking-position';
-    rank.textContent = '#' + (index + 4);
-
-    const name = document.createElement('strong');
-    name.className = 'home-ranking-name';
-    name.textContent = player.ign || player.player_name || 'Unknown';
-
-    const wins = document.createElement('span');
-    wins.className = 'home-ranking-wins';
-    wins.textContent = (Number(player.wins) || 0) + ' WINS';
-
-    row.appendChild(rank);
-    row.appendChild(name);
-    row.appendChild(wins);
-
-    container.appendChild(row);
-  });
-}
 
   displayRanking(mobilePlayers, mobileRanking);
   displayRanking(consolePlayers, consoleRanking);
 }
+
+// MRG HOMEPAGE RANKING HISTORY
+const homeHistoryBtn = document.getElementById('historyBtn');
+const homeHistoryMonth = document.getElementById('historyMonth');
+
+// BUKA / TUTUP PILIHAN BULAN
+homeHistoryBtn.addEventListener('click', () => {
+  const isHidden = homeHistoryMonth.style.display === 'none';
+
+  homeHistoryMonth.style.display = isHidden ? 'block' : 'none';
+});
+
+// SENARAI BULAN 2027
+const homeMonthNames = [
+  'JANUARY', 'FEBRUARY', 'MARCH',
+  'APRIL', 'MAY', 'JUNE',
+  'JULY', 'AUGUST', 'SEPTEMBER',
+  'OCTOBER', 'NOVEMBER', 'DECEMBER'
+];
+
+homeMonthNames.forEach((month, index) => {
+  const option = document.createElement('option');
+
+  option.value = `2027-${String(index + 1).padStart(2, '0')}-01`;
+  option.textContent = `${month} 2027`;
+
+  homeHistoryMonth.appendChild(option);
+});
+
+// PILIH BULAN RANKING
+homeHistoryMonth.addEventListener('change', async () => {
+  if (!homeHistoryMonth.value) return;
+
+  await loadHomeRanking(homeHistoryMonth.value);
+});
 
 loadHomeRanking();
 
@@ -3065,6 +4066,16 @@ button.addEventListener('click', async () => {
   return;
 }
 
+if (action === 'my-ranking') {
+  window.location.href = 'my-ranking.html';
+  return;
+}
+
+if (action === 'profile') {
+  window.location.href = 'my-profile.html';
+  return;
+}
+
 if (action === 'claims') {
   window.location.href = 'manage-claims.html';
   return;
@@ -3113,6 +4124,69 @@ if (mrgMenuBtn) {
 
 </script>
 
+<!-- MRG FRIENDLY MATCH REQUEST -->
+<section class="friendly-match-section" id="friendly-match">
+
+  <div class="friendly-match-header">
+    <span>MRG ESPORTS OFFICIAL CHALLENGE</span>
+    <h2>CHALLENGE <strong>MRG</strong></h2>
+    <p>READY TO PROVE YOUR TEAM?</p>
+  </div>
+
+  <div class="friendly-match-card">
+
+<div class="friendly-challenge-status">
+  <div class="challenge-status-icon">⚔</div>
+  <div class="challenge-status-text">
+    <span>OFFICIAL MRG ESPORTS</span>
+    <strong>CHALLENGE SYSTEM</strong>
+    <small>OPEN FOR FRIENDLY MATCH REQUESTS</small>
+  </div>
+  <div class="challenge-live">
+    <span></span> OPEN
+  </div>
+</div>
+
+    <div class="friendly-match-badge">
+      ⚔ FRIENDLY MATCH REQUEST
+    </div>
+
+    <form id="friendlyMatchForm">
+
+      <label>TEAM NAME</label>
+      <input type="text" id="friendlyTeam" placeholder="Enter your team name" required>
+
+      <label>WHATSAPP NUMBER</label>
+      <input type="tel" id="friendlyWhatsApp" placeholder="Example: 60123456789" required>
+
+      <label>PLATFORM</label>
+      <select id="friendlyPlatform" required>
+        <option value="">SELECT PLATFORM</option>
+        <option value="Mobile">MOBILE</option>
+        <option value="Console">CONSOLE</option>
+      </select>
+
+      <label>PREFERRED MATCH DATE</label>
+      <input type="date" id="friendlyDate" required>
+
+      <label>ADDITIONAL MESSAGE</label>
+      <textarea id="friendlyMessage" rows="4" placeholder="Tell us about your team (optional)"></textarea>
+
+      <button type="submit" class="friendly-submit-btn">
+        SEND MATCH REQUEST
+        <span>➜</span>
+      </button>
+
+      <p class="friendly-note">
+        Your request will be sent directly to MRG ESPORTS via WhatsApp.
+      </p>
+
+    </form>
+
+  </div>
+
+</section>
+
 <!-- MRG ESPORTS FOOTER -->
 <footer class="mrg-footer">
   <div class="footer-logo">
@@ -3157,8 +4231,66 @@ window.addEventListener('scroll', function () {
     if (link.getAttribute('href') === '#' + current) {
       link.classList.add('active');
     }
+
+
+// MRG FRIENDLY MATCH WHATSAPP SYSTEM
+
+const friendlyMatchForm = document.getElementById('friendlyMatchForm');
+
+if (friendlyMatchForm) {
+
+  friendlyMatchForm.addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    const team = document.getElementById('friendlyTeam').value.trim();
+    const contact = document.getElementById('friendlyWhatsApp').value.trim();
+    const platform = document.getElementById('friendlyPlatform').value;
+    const matchDate = document.getElementById('friendlyDate').value;
+    const message = document.getElementById('friendlyMessage').value.trim();
+
+    if (!team || !contact || !platform || !matchDate) {
+      alert('Sila lengkapkan semua maklumat wajib.');
+      return;
+    }
+
+    const whatsappNumber = '60183510603';
+
+    const whatsappMessage =
+`🔥 MRG ESPORTS - FRIENDLY MATCH REQUEST
+
+TEAM NAME: ${team}
+WHATSAPP NUMBER: ${contact}
+PLATFORM: ${platform}
+PREFERRED MATCH DATE: ${matchDate}
+
+ADDITIONAL MESSAGE:
+${message || 'Tiada mesej tambahan.'}
+
+Kami ingin mencabar MRG ESPORTS untuk perlawanan persahabatan.
+
+Terima kasih!`;
+
+    const whatsappURL =
+      'https://wa.me/' + whatsappNumber +
+      '?text=' + encodeURIComponent(whatsappMessage);
+
+    const confirmRequest = confirm(
+      'Hantar Friendly Match Request kepada MRG ESPORTS melalui WhatsApp?'
+    );
+
+    if (confirmRequest) {
+      window.open(whatsappURL, '_blank');
+
+      alert(
+        'MRG FRIENDLY MATCH REQUEST\n\n' +
+        'Sila tekan SEND di WhatsApp untuk menghantar permohonan.'
+      );
+    }
+
+  });
+
+}
   });
 });
-</script><!-- MRG BACK TO TOP BUTTON -->
-<button id="backToTop" title="Back to Top">↑</button></body>
+</script>
 </html>

@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MY PROFILE | MRG ESPORTS</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 25px 16px 50px;
+      background:
+        radial-gradient(ellipse at top, #321010 0%, #101010 45%, #050505 100%);
+      color: #fff;
+      font-family: Arial, sans-serif;
+      min-height: 100vh;
+    }
+
+    .profile-container {
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .back-link {
+      color: #ff4141;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    .page-heading {
+      margin: 30px 0 25px;
+    }
+
+    .page-heading span {
+      color: #ff4141;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .page-heading h1 {
+      font-size: clamp(28px, 5vw, 45px);
+      margin: 8px 0;
+      letter-spacing: 3px;
+    }
+
+    .page-heading p {
+      color: #888;
+      font-size: 13px;
+    }
+
+    .profile-hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      padding: 30px;
+      border-radius: 20px;
+      border: 1px solid #632323;
+      background: linear-gradient(120deg, #241010, #111, #191919);
+      box-shadow: 0 15px 45px #000;
+      overflow: hidden;
+    }
+
+    .profile-hero::after {
+      content: "";
+      position: absolute;
+      width: 250px;
+      height: 250px;
+      right: -100px;
+      top: -120px;
+      background: #ff2020;
+      filter: blur(110px);
+      opacity: .15;
+    }
+
+    .avatar-frame {
+      width: 135px;
+      height: 135px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      padding: 5px;
+      background: linear-gradient(135deg, #ff3030, #777, #ff3030);
+      box-shadow: 0 0 25px #a50000;
+    }
+
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      background: #222;
+    }
+
+    .profile-identity {
+      flex: 1;
+      min-width: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .profile-identity .eyebrow {
+      color: #ff4545;
+      font-size: 11px;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+
+    .profile-identity h2 {
+      font-size: clamp(23px, 4vw, 35px);
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .profile-identity p {
+      color: #aaa;
+      margin: 5px 0;
+      font-size: 13px;
+    }
+
+    .profile-badge {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 7px 13px;
+      border: 1px solid #a52b2b;
+      border-radius: 20px;
+      color: #ff6565;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .edit-button {
+      background: linear-gradient(135deg, #ff3333, #8e0000);
+      color: white;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    .section-title {
+      margin: 35px 0 15px;
+      font-size: 17px;
+      letter-spacing: 2px;
+    }
+
+    .section-title span {
+      color: #ff3939;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 13px;
+    }
+
+    .stat-card {
+      background: linear-gradient(145deg, #202020, #101010);
+      border: 1px solid #343434;
+      border-radius: 13px;
+      padding: 20px 15px;
+    }
+
+    .stat-card small {
+      color: #999;
+      font-size: 10px;
+      letter-spacing: 1px;
+    }
+
+    .stat-card h3 {
+      margin: 12px 0 0;
+      font-size: 29px;
+      color: #fff;
+    }
+
+    .stat-card.highlight {
+      border-color: #8c2525;
+      box-shadow: inset 0 0 20px #510d0d33;
+    }
+
+    .profile-panel {
+      background: #141414;
+      border: 1px solid #303030;
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 15px;
+      min-height: 75px;
+    }
+
+    .profile-panel p {
+      color: #999;
+      font-size: 13px;
+    }
+
+    .edit-form {
+      display: none;
+      margin-top: 20px;
+      padding: 20px;
+      background: #171717;
+      border: 1px solid #672020;
+      border-radius: 14px;
+    }
+
+    .edit-form label {
+      display: block;
+      color: #bbb;
+      font-size: 12px;
+      margin: 15px 0 7px;
+    }
+
+    .edit-form input {
+      width: 100%;
+      padding: 13px;
+      border-radius: 8px;
+      border: 1px solid #444;
+      background: #080808;
+      color: white;
+      outline: none;
+    }
+
+    .edit-form input:focus {
+      border-color: #ff3939;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+
+    .secondary-button {
+      background: #292929;
+      color: white;
+      border: 1px solid #555;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .history-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .history-tabs button {
+      background: #191919;
+      color: #aaa;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 12px 18px;
+      cursor: pointer;
+    }
+
+    .history-tabs button.active {
+      color: white;
+      border-color: #ff3434;
+      background: #351010;
+    }
+
+    .account-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .info-box {
+      background: #101010;
+      padding: 15px;
+      border-radius: 10px;
+      border: 1px solid #292929;
+    }
+
+    .info-box small {
+      display: block;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .info-box strong {
+      overflow-wrap: anywhere;
+    }
+
+    @media(max-width: 650px) {
+      body {
+        padding: 18px 11px 35px;
+      }
+
+      .profile-hero {
+        padding: 20px 15px;
+        gap: 14px;
+        flex-wrap: wrap;
+      }
+
+      .avatar-frame {
+        width: 90px;
+        height: 90px;
+      }
+
+      .profile-identity h2 {
+        font-size: 22px;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
+      }
+
+      .stat-card {
+        padding: 16px 12px;
+      }
+
+      .stat-card h3 {
+        font-size: 24px;
+      }
+
+      .account-info {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="profile-container">
+
+    <a href="index.html" class="back-link">← BACK TO MRG HOME</a>
+
+    <header class="page-heading">
+      <span>MRG ESPORTS / PLAYER ZONE</span>
+      <h1>MY PROFILE</h1>
+      <p>Your identity. Your performance. Your legacy.</p>
+    </header>
+
+    <section class="profile-hero">
+      <div class="avatar-frame">
+        <img id="profilePhoto" src="mrg-logo.png" alt="Player Profile">
+      </div>
+
+      <div class="profile-identity">
+        <div class="eyebrow">ELITE PLAYER</div>
+        <h2 id="profileIGN">LOADING...</h2>
+        <p id="profileName">Loading player name...</p>
+        <span class="profile-badge" id="profilePlatform">PLAYER</span>
+        <br>
+        <button class="edit-button" id="editProfileBtn">
+          ✎ EDIT PROFILE
+        </button>
+      </div>
+    </section>
+
+    <section id="editProfileForm" class="edit-form">
+      <h3>EDIT PLAYER PROFILE</h3>
+
+      <label>PLAYER NAME</label>
+      <input type="text" id="editPlayerName" placeholder="Player name">
+
+      <label>IN-GAME NAME (IGN)</label>
+      <input type="text" id="editIGN" placeholder="Your IGN">
+
+      <label>PROFILE PHOTO</label>
+      <input type="file" id="editPhoto" accept="image/*">
+
+      <div class="action-buttons">
+        <button class="edit-button" id="saveProfileBtn">
+          SAVE CHANGES
+        </button>
+        <button class="secondary-button" id="cancelEditBtn">
+          CANCEL
+        </button>
+      </div>
+
+      <p id="editMessage"></p>
+    </section>
+
+    <h3 class="section-title"><span>01 /</span> GAMING STATISTICS</h3>
+
+    <section class="stats-grid">
+      <div class="stat-card highlight">
+        <small>TOTAL WINS</small>
+        <h3 id="statWins">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <small>TOTAL LOSSES</small>
+        <h3 id="statLosses">0</h3>
+      </div>
+
+      <div class="stat-card">
+        <small>TOTAL DRAWS</small>
+        <h3 id="statDraws">0</h3>
+      </div>
+
+      <div class="stat-card highlight">
+        <small>WIN RATE</small>
+        <h3 id="statWinRate">0%</h3>
+      </div>
+    </section>
+
+    <h3 class="section-title"><span>02 /</span> MONTHLY RANKING</h3>
+    <section class="profile-panel" id="monthlyRanking">
+      <p>Memuatkan monthly ranking...</p>
+    </section>
+
+    <h3 class="section-title"><span>03 /</span> PLAYER HISTORY</h3>
+
+    <div class="history-tabs">
+      <button class="active" data-tab="matches">MATCH HISTORY</button>
+      <button data-tab="claims">CLAIM HISTORY</button>
+    </div>
+
+    <section class="profile-panel" id="historyContent">
+      <p>Match history akan dipaparkan di sini.</p>
+    </section>
+
+    <h3 class="section-title"><span>04 /</span> ACCOUNT INFORMATION</h3>
+
+    <section class="profile-panel account-info">
+      <div class="info-box">
+        <small>REGISTERED EMAIL</small>
+        <strong id="profileEmail">Loading...</strong>
+      </div>
+
+      <div class="info-box">
+        <small>ACCOUNT ROLE</small>
+        <strong id="profileRole">PLAYER</strong>
+      </div>
+    </section>
+
+  </main>
+<script type="module">
+  import { supabase } from './supabase.js';
+
+  let currentPlayer = null;
+  let currentUser = null;
+
+  const message = document.getElementById('historyContent');
+
+  async function loadProfile() {
+    const { data: { user }, error: authError } =
+      await supabase.auth.getUser();
+
+    if (authError || !user) {
+      window.location.href = 'index.html';
+      return;
+    }
+
+    currentUser = user;
+
+    const { data: profile, error: profileError } =
+      await supabase
+        .from('profiles')
+        .select('player_name, role')
+        .eq('id', user.id)
+        .single();
+
+    if (profileError || !profile || profile.role !== 'player') {
+      alert('Akses Player sahaja.');
+      window.location.href = 'index.html';
+      return;
+    }
+
+    document.getElementById('profileEmail').textContent = user.email || '-';
+    document.getElementById('profileRole').textContent = 'PLAYER';
+
+    const { data: player, error: playerError } =
+      await supabase
+        .from('players')
+        .select('*')
+        .ilike('player_name', profile.player_name.trim())
+        .maybeSingle();
+
+    if (playerError || !player) {
+      document.getElementById('profileIGN').textContent = 'PLAYER NOT FOUND';
+      document.getElementById('profileName').textContent = profile.player_name;
+      message.textContent = 'Rekod pemain tidak dijumpai.';
+      return;
+    }
+
+    currentPlayer = player;
+
+    document.getElementById('profileIGN').textContent =
+      player.ign || 'NO IGN';
+
+    document.getElementById('profileName').textContent =
+      player.player_name || '-';
+
+    document.getElementById('profilePlatform').textContent =
+      player.platform || 'PLAYER';
+
+    document.getElementById('editPlayerName').value =
+      player.player_name || '';
+
+    document.getElementById('editIGN').value =
+      player.ign || '';
+
+    if (player.photo_url) {
+      document.getElementById('profilePhoto').src = player.photo_url;
+    }
+
+    const wins = Number(player.wins || 0);
+    const losses = Number(player.losses || 0);
+    const draws = Number(player.draws || 0);
+    const total = wins + losses + draws;
+    const winRate = total > 0 ? (wins / total * 100) : 0;
+
+    document.getElementById('statWins').textContent = wins;
+    document.getElementById('statLosses').textContent = losses;
+    document.getElementById('statDraws').textContent = draws;
+    document.getElementById('statWinRate').textContent =
+      winRate.toFixed(1) + '%';
+
+    await loadMonthlyRanking();
+    await loadMatchHistory();
+  }
+
+  async function loadMonthlyRanking() {
+    const today = new Date();
+    const monthStart =
+      today.getFullYear() + '-' +
+      String(today.getMonth() + 1).padStart(2, '0') + '-01';
+
+    const { data, error } = await supabase
+      .from('monthly_player_rankings')
+      .select('*')
+      .eq('month_start', monthStart)
+      .eq('player_record_id', currentPlayer.id)
+      .maybeSingle();
+
+    const container = document.getElementById('monthlyRanking');
+
+    if (error) {
+      container.textContent = 'Gagal memuatkan ranking: ' + error.message;
+      return;
+    }
+
+    if (!data) {
+      container.textContent =
+        'Belum ada perlawanan yang diluluskan bulan ini.';
+
+      return;
+    }
+
+    container.textContent =
+      data.platform + ' | ' +
+      data.ign + ' | ' +
+      data.wins + ' W | ' +
+      data.losses + ' L | ' +
+      data.draws + ' D | ' +
+      Number(data.win_rate || 0).toFixed(1) + '% WR';
+  }
+
+  async function loadMatchHistory() {
+    const { data, error } = await supabase
+      .from('match_results')
+      .select('player_ign, opponent_name, player_goals, opponent_goals, status, match_date')
+      .eq('player_id', currentUser.id)
+      .order('match_date', { ascending: false });
+
+    const container = document.getElementById('historyContent');
+    container.innerHTML = '';
+
+    if (error) {
+      container.textContent = 'Gagal memuatkan match history.';
+      console.log('Match History Error:', error.message);
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      container.textContent = 'Belum ada match history.';
+      return;
+    }
+
+    data.forEach(match => {
+      const item = document.createElement('div');
+      item.style.padding = '13px';
+      item.style.borderBottom = '1px solid #333';
+
+      const title = document.createElement('strong');
+      title.textContent =
+        (match.player_ign || 'Player') +
+        ' vs ' + (match.opponent_name || 'Opponent');
+
+      const details = document.createElement('p');
+      details.textContent =
+        match.player_goals + ' - ' + match.opponent_goals +
+        ' | ' + match.status.toUpperCase() +
+        ' | ' + (match.match_date || '-');
+
+      details.style.color = '#aaa';
+      details.style.fontSize = '12px';
+
+      item.appendChild(title);
+      item.appendChild(details);
+      container.appendChild(item);
+    });
+  }
+
+  async function loadClaimHistory() {
+    const container = document.getElementById('historyContent');
+    container.textContent = 'Memuatkan claim history...';
+
+    const { data, error } = await supabase
+      .from('allowance_claims')
+      .select('tournament_name, placement, status, created_at')
+      .eq('user_id', currentUser.id)
+      .order('created_at', { ascending: false });
+
+    container.innerHTML = '';
+
+    if (error) {
+      container.textContent = 'Gagal memuatkan claim history.';
+      console.log('Claim History Error:', error.message);
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      container.textContent = 'Belum ada claim history.';
+      return;
+    }
+
+    data.forEach(claim => {
+      const item = document.createElement('div');
+      item.style.padding = '13px';
+      item.style.borderBottom = '1px solid #333';
+
+      const title = document.createElement('strong');
+      title.textContent = claim.tournament_name;
+
+      const details = document.createElement('p');
+      details.textContent =
+        claim.placement + ' | ' + claim.status.toUpperCase();
+
+      details.style.color = '#aaa';
+      details.style.fontSize = '12px';
+
+      item.appendChild(title);
+      item.appendChild(details);
+      container.appendChild(item);
+    });
+  }
+
+  // EDIT PROFILE FORM
+  document.getElementById('editProfileBtn').addEventListener('click', () => {
+    const form = document.getElementById('editProfileForm');
+    form.style.display =
+      form.style.display === 'block' ? 'none' : 'block';
+  });
+
+  document.getElementById('cancelEditBtn').addEventListener('click', () => {
+    document.getElementById('editProfileForm').style.display = 'none';
+    document.getElementById('editMessage').textContent = '';
+  });
+
+  // SAVE PROFILE
+  document.getElementById('saveProfileBtn').addEventListener('click', async () => {
+    const saveButton = document.getElementById('saveProfileBtn');
+    const editMessage = document.getElementById('editMessage');
+
+    const newName = document.getElementById('editPlayerName').value.trim();
+    const newIGN = document.getElementById('editIGN').value.trim();
+    const photoFile = document.getElementById('editPhoto').files[0];
+
+    if (!newName || !newIGN) {
+      editMessage.textContent = 'Player Name dan IGN wajib diisi.';
+      return;
+    }
+
+    saveButton.disabled = true;
+    saveButton.textContent = 'SAVING...';
+    editMessage.textContent = 'Menyimpan perubahan...';
+
+    try {
+      if (!currentPlayer || !currentPlayer.id) {
+  throw new Error('Rekod pemain belum dimuatkan. Sila refresh halaman.');
+}
+
+let photoURL = currentPlayer.photo_url || null;
+
+      // UPLOAD PROFILE PHOTO
+      if (photoFile) {
+        if (!photoFile.type.startsWith('image/')) {
+          throw new Error('Fail mestilah gambar.');
+        }
+
+        if (photoFile.size > 5 * 1024 * 1024) {
+          throw new Error('Saiz gambar maksimum ialah 5MB.');
+        }
+
+        const fileExt = photoFile.name.split('.').pop().toLowerCase();
+        const filePath =
+          currentUser.id + '/' + Date.now() + '.' + fileExt;
+
+        const { error: uploadError } = await supabase.storage
+          .from('player-photos')
+          .upload(filePath, photoFile, {
+            upsert: false,
+            contentType: photoFile.type
+          });
+
+        if (uploadError) throw uploadError;
+
+        const { data: publicURL } = supabase.storage
+          .from('player-photos')
+          .getPublicUrl(filePath);
+
+        photoURL = publicURL.publicUrl;
+      }
+
+      // SAVE TO SUPABASE
+      const { error: saveError } = await supabase.rpc(
+        'save_player_profile',
+        {
+          p_player_name: newName,
+          p_ign: newIGN,
+          p_photo_url: photoURL
+        }
+      );
+
+      if (saveError) throw saveError;
+
+      // UPDATE CURRENT PAGE
+      currentPlayer.player_name = newName;
+      currentPlayer.ign = newIGN;
+      currentPlayer.photo_url = photoURL;
+
+      document.getElementById('profileName').textContent = newName;
+      document.getElementById('profileIGN').textContent = newIGN;
+
+      if (photoURL) {
+        document.getElementById('profilePhoto').src = photoURL;
+      }
+
+      document.getElementById('editProfileForm').style.display = 'none';
+      document.getElementById('editPhoto').value = '';
+
+      editMessage.textContent = 'Profile berjaya dikemaskini!';
+
+    } catch (error) {
+      console.error('Save Profile Error:', error);
+      editMessage.textContent = 'Gagal menyimpan: ' + error.message;
+    } finally {
+      saveButton.disabled = false;
+      saveButton.textContent = 'SAVE CHANGES';
+    }
+  });
+
+  // HISTORY TABS
+document.querySelectorAll('.history-tabs button').forEach(button => {
+  button.addEventListener('click', async () => {
+    document.querySelectorAll('.history-tabs button')
+      .forEach(b => b.classList.remove('active'));
+
+    button.classList.add('active');
+
+    if (button.dataset.tab === 'matches') {
+      await loadMatchHistory();
+    } else {
+      await loadClaimHistory();
+    }
+  });
+});
+
+// LOAD PLAYER PROFILE
+loadProfile();
+
+</script>
+</body>
+</html>

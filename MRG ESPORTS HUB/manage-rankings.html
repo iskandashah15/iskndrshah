@@ -49,8 +49,31 @@ h1 span {
   margin-bottom: 30px;
 }
 
-.ranking-section {
-  margin-top: 35px;
+.ranking-history-control {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+#historyBtn {
+  padding: 11px 18px;
+  background: #17171e;
+  color: #e50925;
+  border: 1px solid #e50925;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#historyMonth {
+  padding: 11px;
+  background: #111116;
+  color: white;
+  border: 1px solid #e50925;
+  border-radius: 8px;
+  min-width: 190px;
 }
 
 .ranking-section h2 {
@@ -199,6 +222,18 @@ h1 span {
 Pantau kedudukan dan prestasi pemain MRG ESPORTS.
 </p>
 
+<div class="ranking-history-control">
+  <button type="button" id="historyBtn">
+    ◷ HISTORY
+  </button>
+
+  <select id="historyMonth" style="display:none;">
+    <option value="">SELECT MONTH</option>
+  </select>
+</div>
+
+<p id="historyMessage" class="loading" style="display:none;"></p>
+
 <section class="ranking-section">
 <h2>MOBILE RANKING</h2>
 <div id="mobilePodium" class="podium"></div>
@@ -247,18 +282,27 @@ async function checkAdmin() {
   return true;
 }
 
-// PAPAR RANKING
-async function loadRankings() {
+// PAPAR MONTHLY RANKING
+async function loadRankings(selectedMonth = null) {
   const mobileRanking = document.getElementById('mobileRanking');
   const consoleRanking = document.getElementById('consoleRanking');
 
   mobileRanking.textContent = 'Memuatkan Mobile Ranking...';
   consoleRanking.textContent = 'Memuatkan Console Ranking...';
 
-  const { data: players, error } = await supabase
-    .from('players')
+  // Dapatkan bulan semasa
+const today = new Date();
+
+const monthStart = selectedMonth || (
+  today.getFullYear() + '-' +
+  String(today.getMonth() + 1).padStart(2, '0') + '-01'
+);
+
+  // Ambil ranking bulanan
+  const { data: monthlyData, error } = await supabase
+    .from('monthly_player_rankings')
     .select('*')
-    .order('wins', { ascending: false });
+    .eq('month_start', monthStart);
 
   if (error) {
     mobileRanking.textContent = 'Ralat: ' + error.message;
@@ -266,16 +310,33 @@ async function loadRankings() {
     return;
   }
 
+  // Ambil gambar pemain
+  const { data: playerPhotos, error: photoError } = await supabase
+    .from('players')
+    .select('id, photo_url');
+
+  if (photoError) {
+    mobileRanking.textContent = 'Ralat gambar: ' + photoError.message;
+    consoleRanking.textContent = 'Ralat gambar: ' + photoError.message;
+    return;
+  }
+
+  const photoMap = {};
+  (playerPhotos || []).forEach(player => {
+    photoMap[player.id] = player.photo_url;
+  });
+
   function getStats(player) {
     const wins = Number(player.wins || 0);
     const losses = Number(player.losses || 0);
     const draws = Number(player.draws || 0);
-    const total = wins + losses + draws;
-    const rate = total > 0
-      ? ((wins / total) * 100).toFixed(1)
-      : '0.0';
 
-    return { wins, losses, draws, rate };
+    return {
+      wins,
+      losses,
+      draws,
+      rate: Number(player.win_rate || 0).toFixed(1)
+    };
   }
 
   function renderRanking(platform, rankingId, podiumId) {
@@ -285,9 +346,13 @@ async function loadRankings() {
     ranking.innerHTML = '';
     podium.innerHTML = '';
 
-    const list = players
+    const list = (monthlyData || [])
       .filter(player => player.platform === platform)
-      .sort((a, b) => Number(b.wins || 0) - Number(a.wins || 0));
+      .sort((a, b) =>
+        Number(b.wins || 0) - Number(a.wins || 0) ||
+        Number(b.win_rate || 0) - Number(a.win_rate || 0) ||
+        Number(a.losses || 0) - Number(b.losses || 0)
+      );
 
     list.slice(3).forEach((player, index) => {
       const stats = getStats(player);
@@ -308,16 +373,16 @@ async function loadRankings() {
       const details = document.createElement('p');
       details.textContent = platform;
 
-     if (player.photo_url) {
-  const photo = document.createElement('img');
-  photo.src = player.photo_url;
-  photo.alt = player.ign || 'Player';
-  photo.className = 'player-photo';
-  info.appendChild(photo);
-}
+      if (photoMap[player.player_record_id]) {
+        const photo = document.createElement('img');
+        photo.src = photoMap[player.player_record_id];
+        photo.alt = player.ign || 'Player';
+        photo.className = 'player-photo';
+        info.appendChild(photo);
+      }
 
-info.appendChild(name);
-info.appendChild(details);
+      info.appendChild(name);
+      info.appendChild(details);
 
       const numbers = document.createElement('div');
       numbers.className = 'player-stats';
@@ -334,8 +399,7 @@ info.appendChild(details);
       ranking.appendChild(item);
     });
 
-
-    list.slice(0, 3).forEach((player, index) => {
+    list.slice(0, 3).forEach(player => {
       const stats = getStats(player);
 
       const card = document.createElement('div');
@@ -344,39 +408,36 @@ info.appendChild(details);
       const name = document.createElement('h3');
       name.textContent = player.ign || 'Unknown Player';
 
-    const wins = document.createElement('p');
-wins.textContent = 'WINS: ' + stats.wins;
+      const wins = document.createElement('p');
+      wins.textContent = 'WINS: ' + stats.wins;
 
-const losses = document.createElement('p');
-losses.textContent = 'LOSSES: ' + stats.losses;
+      const losses = document.createElement('p');
+      losses.textContent = 'LOSSES: ' + stats.losses;
 
-const draws = document.createElement('p');
-draws.textContent = 'DRAWS: ' + stats.draws;
+      const draws = document.createElement('p');
+      draws.textContent = 'DRAWS: ' + stats.draws;
 
-const rate = document.createElement('p');
-rate.textContent = stats.rate + '% WIN RATE';
+      const rate = document.createElement('p');
+      rate.textContent = stats.rate + '% WIN RATE';
 
-if (player.photo_url) {
-  const photo = document.createElement('img');
-  photo.src = player.photo_url;
-  photo.alt = player.ign || 'Player';
-  card.appendChild(photo);
-}
+      if (photoMap[player.player_record_id]) {
+        const photo = document.createElement('img');
+        photo.src = photoMap[player.player_record_id];
+        photo.alt = player.ign || 'Player';
+        card.appendChild(photo);
+      }
 
-card.appendChild(name);
-card.appendChild(wins);
-card.appendChild(losses);
-card.appendChild(draws);
-card.appendChild(rate);
+      card.appendChild(name);
+      card.appendChild(wins);
+      card.appendChild(losses);
+      card.appendChild(draws);
+      card.appendChild(rate);
 
       podium.appendChild(card);
     });
 
     if (list.length === 0) {
-      ranking.textContent = 'Tiada ranking ' + platform + '.';
-    }
-
-    if (list.length === 0) {
+      ranking.textContent = 'Tiada ranking ' + platform + ' bulan ini.';
       podium.textContent = 'Belum ada Top 3.';
     }
   }
@@ -384,6 +445,38 @@ card.appendChild(rate);
   renderRanking('Mobile', 'mobileRanking', 'mobilePodium');
   renderRanking('Console', 'consoleRanking', 'consolePodium');
 }
+// RANKING HISTORY
+const historyBtn = document.getElementById('historyBtn');
+const historyMonth = document.getElementById('historyMonth');
+
+historyBtn.addEventListener('click', () => {
+  historyMonth.style.display =
+    historyMonth.style.display === 'none' ? 'block' : 'none';
+});
+
+// SENARAI BULAN 2027
+const monthNames = [
+  'JANUARY', 'FEBRUARY', 'MARCH',
+  'APRIL', 'MAY', 'JUNE',
+  'JULY', 'AUGUST', 'SEPTEMBER',
+  'OCTOBER', 'NOVEMBER', 'DECEMBER'
+];
+
+monthNames.forEach((month, index) => {
+  const option = document.createElement('option');
+
+  option.value = `2027-${String(index + 1).padStart(2, '0')}-01`;
+  option.textContent = `${month} 2027`;
+
+  historyMonth.appendChild(option);
+});
+
+// PILIH BULAN
+historyMonth.addEventListener('change', async () => {
+  if (!historyMonth.value) return;
+
+  await loadRankings(historyMonth.value);
+});
 
 // MULAKAN HALAMAN
 if (await checkAdmin()) {
