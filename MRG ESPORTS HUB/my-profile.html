@@ -471,12 +471,12 @@
     document.getElementById('profileEmail').textContent = user.email || '-';
     document.getElementById('profileRole').textContent = 'PLAYER';
 
-    const { data: player, error: playerError } =
-      await supabase
-        .from('players')
-        .select('*')
-        .ilike('player_name', profile.player_name.trim())
-        .maybeSingle();
+   const { data: player, error: playerError } =
+  await supabase
+    .from('players')
+    .select('*')
+    .ilike('ign', profile.player_name.trim())
+    .maybeSingle();
 
     if (playerError || !player) {
       document.getElementById('profileIGN').textContent = 'PLAYER NOT FOUND';
