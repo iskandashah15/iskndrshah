@@ -215,13 +215,11 @@ loginForm.addEventListener('submit', async (event) => {
       return;
     }
 
-    if (profile.role === 'admin') {
-      window.location.href = 'admin.html';
-    } else if (profile.role === 'player') {
-      window.location.href = 'player.html';
-    } else {
-      showMessage('Peranan akaun tidak sah.');
-    }
+   if (profile.role === 'admin' || profile.role === 'player') {
+  window.location.href = 'index.html';
+} else {
+  showMessage('Peranan akaun tidak sah.');
+}
 
   } catch (err) {
     showMessage('Ralat: ' + err.message);

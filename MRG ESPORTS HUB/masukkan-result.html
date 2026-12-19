@@ -188,6 +188,13 @@ input:focus {
     <input type="text" id="opponentIGN"
       placeholder="Masukkan IGN lawan" required>
 
+<label>MATCH DATE</label>
+<input
+  type="date"
+  id="matchDate"
+  required
+>
+
     <div class="score-grid">
       <div>
         <label>YOUR GOALS</label>
@@ -331,6 +338,7 @@ if (!loggedIn) return;
       player_id: currentUser.id,
       player_ign: yourIGN.value,
       opponent_name: opponent,
+      match_date: document.getElementById('matchDate').value,
       player_goals: playerGoals,
       opponent_goals: opponentGoals,
       screenshot_url: imageData.publicUrl,

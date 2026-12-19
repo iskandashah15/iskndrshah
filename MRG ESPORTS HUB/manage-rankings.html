@@ -282,60 +282,77 @@ async function checkAdmin() {
   return true;
 }
 
-// PAPAR MONTHLY RANKING
+// PAPAR MONTHLY RANKING - ALL PLAYERS
 async function loadRankings(selectedMonth = null) {
   const mobileRanking = document.getElementById('mobileRanking');
   const consoleRanking = document.getElementById('consoleRanking');
 
+  const mobilePodium = document.getElementById('mobilePodium');
+  const consolePodium = document.getElementById('consolePodium');
+
   mobileRanking.textContent = 'Memuatkan Mobile Ranking...';
   consoleRanking.textContent = 'Memuatkan Console Ranking...';
 
-  // Dapatkan bulan semasa
-const today = new Date();
+  const today = new Date();
 
-const monthStart = selectedMonth || (
-  today.getFullYear() + '-' +
-  String(today.getMonth() + 1).padStart(2, '0') + '-01'
-);
+  const monthStart = selectedMonth || (
+    today.getFullYear() + '-' +
+    String(today.getMonth() + 1).padStart(2, '0') + '-01'
+  );
 
-  // Ambil ranking bulanan
-  const { data: monthlyData, error } = await supabase
+  // AMBIL SEMUA PEMAIN
+  const { data: allPlayers, error: playerError } = await supabase
+    .from('players')
+    .select('id, ign, player_name, platform, photo_url');
+
+  if (playerError) {
+    mobileRanking.textContent = playerError.message;
+    consoleRanking.textContent = playerError.message;
+    return;
+  }
+
+  // AMBIL RANKING BULANAN
+  const { data: monthlyData, error: rankingError } = await supabase
     .from('monthly_player_rankings')
     .select('*')
     .eq('month_start', monthStart);
 
-  if (error) {
-    mobileRanking.textContent = 'Ralat: ' + error.message;
-    consoleRanking.textContent = 'Ralat: ' + error.message;
+  if (rankingError) {
+    mobileRanking.textContent = rankingError.message;
+    consoleRanking.textContent = rankingError.message;
     return;
   }
 
-  // Ambil gambar pemain
-  const { data: playerPhotos, error: photoError } = await supabase
-    .from('players')
-    .select('id, photo_url');
+  // PADANKAN RANKING DENGAN SEMUA PEMAIN
+  const monthlyMap = new Map(
+    (monthlyData || []).map(player => [
+      player.player_record_id,
+      player
+    ])
+  );
 
-  if (photoError) {
-    mobileRanking.textContent = 'Ralat gambar: ' + photoError.message;
-    consoleRanking.textContent = 'Ralat gambar: ' + photoError.message;
-    return;
-  }
+  const completePlayers = (allPlayers || []).map(player => {
+    const monthly = monthlyMap.get(player.id);
 
-  const photoMap = {};
-  (playerPhotos || []).forEach(player => {
-    photoMap[player.id] = player.photo_url;
+    return {
+      player_record_id: player.id,
+      ign: player.ign,
+      player_name: player.player_name,
+      platform: player.platform,
+      photo_url: player.photo_url,
+      wins: Number(monthly?.wins || 0),
+      losses: Number(monthly?.losses || 0),
+      draws: Number(monthly?.draws || 0),
+      win_rate: Number(monthly?.win_rate || 0)
+    };
   });
 
   function getStats(player) {
-    const wins = Number(player.wins || 0);
-    const losses = Number(player.losses || 0);
-    const draws = Number(player.draws || 0);
-
     return {
-      wins,
-      losses,
-      draws,
-      rate: Number(player.win_rate || 0).toFixed(1)
+      wins: player.wins,
+      losses: player.losses,
+      draws: player.draws,
+      rate: player.win_rate.toFixed(1)
     };
   }
 
@@ -346,14 +363,17 @@ const monthStart = selectedMonth || (
     ranking.innerHTML = '';
     podium.innerHTML = '';
 
-    const list = (monthlyData || [])
+    const list = completePlayers
       .filter(player => player.platform === platform)
       .sort((a, b) =>
-        Number(b.wins || 0) - Number(a.wins || 0) ||
-        Number(b.win_rate || 0) - Number(a.win_rate || 0) ||
-        Number(a.losses || 0) - Number(b.losses || 0)
+        b.wins - a.wins ||
+        b.win_rate - a.win_rate ||
+        a.losses - b.losses ||
+        a.draws - b.draws ||
+        a.ign.localeCompare(b.ign)
       );
 
+    // KEDUDUKAN 4 DAN KE BAWAH
     list.slice(3).forEach((player, index) => {
       const stats = getStats(player);
 
@@ -373,9 +393,9 @@ const monthStart = selectedMonth || (
       const details = document.createElement('p');
       details.textContent = platform;
 
-      if (photoMap[player.player_record_id]) {
+      if (player.photo_url) {
         const photo = document.createElement('img');
-        photo.src = photoMap[player.player_record_id];
+        photo.src = player.photo_url;
         photo.alt = player.ign || 'Player';
         photo.className = 'player-photo';
         info.appendChild(photo);
@@ -399,6 +419,7 @@ const monthStart = selectedMonth || (
       ranking.appendChild(item);
     });
 
+    // TOP 3 PODIUM
     list.slice(0, 3).forEach(player => {
       const stats = getStats(player);
 
@@ -420,9 +441,9 @@ const monthStart = selectedMonth || (
       const rate = document.createElement('p');
       rate.textContent = stats.rate + '% WIN RATE';
 
-      if (photoMap[player.player_record_id]) {
+      if (player.photo_url) {
         const photo = document.createElement('img');
-        photo.src = photoMap[player.player_record_id];
+        photo.src = player.photo_url;
         photo.alt = player.ign || 'Player';
         card.appendChild(photo);
       }
@@ -437,14 +458,15 @@ const monthStart = selectedMonth || (
     });
 
     if (list.length === 0) {
-      ranking.textContent = 'Tiada ranking ' + platform + ' bulan ini.';
-      podium.textContent = 'Belum ada Top 3.';
+      ranking.textContent = 'Tiada pemain ' + platform + '.';
+      podium.textContent = 'Belum ada pemain.';
     }
   }
 
   renderRanking('Mobile', 'mobileRanking', 'mobilePodium');
   renderRanking('Console', 'consoleRanking', 'consolePodium');
 }
+
 // RANKING HISTORY
 const historyBtn = document.getElementById('historyBtn');
 const historyMonth = document.getElementById('historyMonth');
