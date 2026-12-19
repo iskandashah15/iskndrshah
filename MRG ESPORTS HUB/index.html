@@ -1911,6 +1911,22 @@ box-shadow: 0 4px 15px #e5092530;}
 
 }
 
+/* MRG ROSTER - MOBILE IMAGE SIZE FIX */
+
+@media (max-width: 600px) {
+
+  .roster-photo-frame img {
+    transform: scale(1.25) !important;
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .roster-card:hover .roster-photo-frame img {
+    transform: scale(1.3) !important;
+  }
+
+}
+
 /* MRG PREMIUM HERO SECTION */
 .mrg-hero {
   min-height: 520px;
