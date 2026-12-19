@@ -3378,6 +3378,33 @@ box-shadow: 0 4px 15px #e5092530;}
 }
 }
 
+/* MRG - AUTO CENTER ALL PLAYER IMAGES */
+
+.roster-photo-frame {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+    position: relative !important;
+}
+
+.roster-photo-frame img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+    object-position: center center !important;
+    margin: auto !important;
+    transform: none !important;
+}
+
+/* Disable image movement on hover */
+.roster-card:hover .roster-photo-frame img {
+    transform: none !important;
+}
+
 </style><script>
   if ('scrollRestoration' in history) {
     history.scrollRestoration = 'manual';
