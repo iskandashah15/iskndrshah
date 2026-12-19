@@ -1519,6 +1519,49 @@ box-sizing: border-box;
     width: 285px;
   }
 }
+
+/* MRG ANNOUNCEMENT LIST */
+#mrgAnnouncementList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 350px;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+.mrg-announcement-item {
+  background: linear-gradient(120deg, #211117, #111116);
+  border: 1px solid #49202c;
+  border-left: 3px solid #ff2448;
+  border-radius: 9px;
+  padding: 12px;
+}
+
+.mrg-announcement-item h3 {
+  color: #fff;
+  font-size: 14px;
+  margin: 0 0 7px;
+  letter-spacing: .5px;
+}
+
+.mrg-announcement-item p {
+  color: #c5c5c5;
+  font-size: 12px;
+  line-height: 1.6;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#mrgAnnouncementList::-webkit-scrollbar {
+  width: 4px;
+}
+
+#mrgAnnouncementList::-webkit-scrollbar-thumb {
+  background: #a51630;
+  border-radius: 10px;
+}
 </style>
 
 <style>
@@ -4322,10 +4365,8 @@ if (mrgMenuBtn) {
     <button type="button" id="mrgAnnouncementClose" aria-label="Tutup notification">×</button>
   </div>
 
-  <div class="mrg-announcement-content">
-    <h3 id="mrgAnnouncementTitle"></h3>
-    <p id="mrgAnnouncementText"></p>
-  </div>
+<div class="mrg-announcement-content">
+  <div id="mrgAnnouncementList"></div>
 </div>
 
 <!-- MRG ESPORTS FOOTER -->
@@ -4440,16 +4481,14 @@ import { supabase } from './supabase.js';
 // MRG HOMEPAGE ANNOUNCEMENT
 async function loadMRGAnnouncement() {
   const panel = document.getElementById('mrgAnnouncementPanel');
-  const title = document.getElementById('mrgAnnouncementTitle');
-  const message = document.getElementById('mrgAnnouncementText');
+  const list = document.getElementById('mrgAnnouncementList');
   const closeBtn = document.getElementById('mrgAnnouncementClose');
 
-  if (!panel || !title || !message || !closeBtn) return;
+  if (!panel || !list || !closeBtn) return;
 
   const { data: { user }, error: authError } =
     await supabase.auth.getUser();
 
-  // Papar kepada Player sahaja
   if (authError || !user) return;
 
   const { data: profile, error: profileError } = await supabase
@@ -4463,8 +4502,7 @@ async function loadMRGAnnouncement() {
   const { data: announcements, error } = await supabase
     .from('announcements')
     .select('id, title, message, created_at')
-    .order('created_at', { ascending: false })
-    .limit(1);
+    .order('created_at', { ascending: false });
 
   if (error) {
     console.log('Announcement Error:', error.message);
@@ -4473,14 +4511,28 @@ async function loadMRGAnnouncement() {
 
   if (!announcements || announcements.length === 0) return;
 
-  title.textContent = announcements[0].title;
-  message.textContent = announcements[0].message;
+  list.replaceChildren();
+
+  announcements.forEach(function(item) {
+    const card = document.createElement('div');
+    card.className = 'mrg-announcement-item';
+
+    const heading = document.createElement('h3');
+    heading.textContent = item.title;
+
+    const paragraph = document.createElement('p');
+    paragraph.textContent = item.message;
+
+    card.appendChild(heading);
+    card.appendChild(paragraph);
+    list.appendChild(card);
+  });
 
   panel.style.display = 'block';
 
-  closeBtn.addEventListener('click', function() {
+  closeBtn.onclick = function() {
     panel.style.display = 'none';
-  });
+  };
 }
 
 loadMRGAnnouncement();
