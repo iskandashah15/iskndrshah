@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRG | Manage Announcements</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 15px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #35000d, #080808 60%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.announcement-admin {
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: #ff2448;
+  letter-spacing: 2px;
+}
+
+.header p {
+  color: #999;
+  font-size: 13px;
+}
+
+.form-card,
+.announcement-card {
+  background: linear-gradient(145deg, #1b1b21, #0d0d10);
+  border: 1px solid #4b1722;
+  border-left: 4px solid #e50925;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+  box-shadow: 0 5px 20px rgba(0,0,0,.3);
+}
+
+.form-card h3,
+.announcement-card h3 {
+  color: #ff405c;
+  margin-top: 0;
+}
+
+.form-card input,
+.form-card textarea {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #101014;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.form-card textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+.form-card button,
+.announcement-card button {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #b00025;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.announcement-card p {
+  color: #ccc;
+  font-size: 14px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.announcement-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.announcement-actions button {
+  flex: 1;
+}
+
+.edit-btn {
+  background: #805400 !important;
+}
+
+#announcementMessage {
+  text-align: center;
+  color: #ff405c;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #aaa;
+  text-decoration: none;
+}
+</style>
+</head>
+
+<body>
+
+<main class="announcement-admin">
+
+  <div class="header">
+    <h1>MRG ANNOUNCEMENT MANAGEMENT</h1>
+    <p>ADMIN CONTROL PANEL</p>
+  </div>
+
+  <div class="form-card">
+    <h3>CREATE ANNOUNCEMENT</h3>
+
+    <form id="announcementForm">
+      <input
+        type="text"
+        id="announcementTitle"
+        placeholder="Announcement Title"
+        maxlength="100"
+        required
+      >
+
+      <textarea
+        id="announcementText"
+        placeholder="Write your announcement here..."
+        maxlength="2000"
+        required
+      ></textarea>
+
+      <button type="submit" id="announcementSubmit">
+        PUBLISH ANNOUNCEMENT
+      </button>
+    </form>
+  </div>
+
+  <p id="announcementMessage">Memuatkan pengumuman...</p>
+
+  <div id="announcementList"></div>
+
+  <a href="index.html" class="back-link">
+    ← Kembali ke Homepage
+  </a>
+</main>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+// ADMIN ACCESS CHECK
+const { data: { user }, error } = await supabase.auth.getUser();
+
+if (error || !user) {
+  window.location.href = 'signup.html';
+} else {
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+
+  if (profileError || !profile || profile.role !== 'admin') {
+    alert('Akses Admin sahaja!');
+    window.location.href = 'index.html';
+  } else {
+    loadAnnouncements();
+  }
+}
+
+// LOAD ANNOUNCEMENTS
+async function loadAnnouncements() {
+  const list = document.getElementById('announcementList');
+  const message = document.getElementById('announcementMessage');
+
+  message.textContent = 'Memuatkan pengumuman...';
+  list.innerHTML = '';
+
+  const { data, error } = await supabase
+    .from('announcements')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    message.textContent = 'Ralat: ' + error.message;
+    return;
+  }
+
+  if (!data || data.length === 0) {
+    message.textContent = 'Tiada pengumuman buat masa ini.';
+    return;
+  }
+
+  message.textContent = '';
+
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'announcement-card';
+
+    const title = document.createElement('h3');
+    title.textContent = item.title;
+
+    const text = document.createElement('p');
+    text.textContent = item.message;
+
+    const actions = document.createElement('div');
+    actions.className = 'announcement-actions';
+
+    const editBtn = document.createElement('button');
+    editBtn.className = 'edit-btn';
+    editBtn.textContent = 'EDIT';
+
+    editBtn.addEventListener('click', async () => {
+      const newTitle = prompt('Tajuk pengumuman:', item.title);
+      if (newTitle === null) return;
+
+      const newMessage = prompt('Teks pengumuman:', item.message);
+      if (newMessage === null) return;
+
+      if (!newTitle.trim() || !newMessage.trim()) {
+        alert('Tajuk dan teks tidak boleh kosong.');
+        return;
+      }
+
+      const { error } = await supabase
+        .from('announcements')
+        .update({
+          title: newTitle.trim(),
+          message: newMessage.trim()
+        })
+        .eq('id', item.id);
+
+      if (error) {
+        alert('Gagal edit: ' + error.message);
+        return;
+      }
+
+      alert('Pengumuman berjaya dikemaskini!');
+      loadAnnouncements();
+    });
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.textContent = 'DELETE';
+
+    deleteBtn.addEventListener('click', async () => {
+      if (!confirm('Padam pengumuman ini?')) return;
+
+      const { error } = await supabase
+        .from('announcements')
+        .delete()
+        .eq('id', item.id);
+
+      if (error) {
+        alert('Gagal padam: ' + error.message);
+        return;
+      }
+
+      alert('Pengumuman berjaya dipadam!');
+      loadAnnouncements();
+    });
+
+    actions.append(editBtn, deleteBtn);
+    card.append(title, text, actions);
+    list.appendChild(card);
+  });
+}
+
+// CREATE ANNOUNCEMENT
+const announcementForm =
+  document.getElementById('announcementForm');
+
+announcementForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const title =
+    document.getElementById('announcementTitle').value.trim();
+
+  const message =
+    document.getElementById('announcementText').value.trim();
+
+  const status =
+    document.getElementById('announcementMessage');
+
+  if (!title || !message) {
+    alert('Sila lengkapkan tajuk dan teks.');
+    return;
+  }
+
+  status.textContent = 'Menerbitkan pengumuman...';
+
+  const { error } = await supabase
+    .from('announcements')
+    .insert({
+      title: title,
+      message: message
+    });
+
+  if (error) {
+    status.textContent = 'Gagal: ' + error.message;
+    return;
+  }
+
+  announcementForm.reset();
+  status.textContent = 'Pengumuman berjaya diterbitkan!';
+
+  await loadAnnouncements();
+});
+</script>
+
+</body>
+</html>

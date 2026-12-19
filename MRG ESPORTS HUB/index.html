@@ -2262,16 +2262,22 @@ box-shadow: 0 4px 15px #e5092530;}
 }
 
 .mrg-profile-icon {
-  width: 34px;
-  height: 34px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
   border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #650014, #17171d);
-  border: 1px solid #c0c0c0;
-  font-size: 17px;
-  flex-shrink: 0;
+  overflow: hidden;
+  border: 2px solid #ff3030;
+  box-shadow: 0 0 12px rgba(255, 30, 30, 0.4);
+  background: #171717;
+}
+
+.mrg-profile-icon img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  border-radius: 50%;
 }
 
 #mrgAccountName {
@@ -3275,19 +3281,19 @@ window.addEventListener("load", function () {
     <a href="#tournament">Tournament</a>
   </nav>
 
-  <!-- USER PROFILE -->
-  <div class="mrg-account-area" id="mrgAccountArea" style="display:flex;">
-    <div class="mrg-profile-icon">
-      <span>👤</span>
-    </div>
-    <span id="mrgAccountName">GUEST</span>
+<!-- USER PROFILE -->
+<div class="mrg-account-area" id="mrgAccountArea" style="display:flex;">
+  <div class="mrg-profile-icon">
+    <img id="mrgHomeProfilePhoto" src="mrg-logo.png" alt="Profile Photo">
   </div>
+  <span id="mrgAccountName">GUEST</span>
+</div>
 
-  <!-- HAMBURGER - HUJUNG KANAN -->
-  <button class="mrg-menu-btn" id="mrgMenuBtn"
-    aria-label="Buka menu" aria-expanded="false">
-    ☰
-  </button>
+<!-- HAMBURGER - HUJUNG KANAN -->
+<button class="mrg-menu-btn" id="mrgMenuBtn"
+  aria-label="Buka menu" aria-expanded="false">
+  ☰
+</button>
 
 </header>
 
@@ -3516,10 +3522,15 @@ window.addEventListener("load", function () {
 <script type="module">
   import { supabase } from './supabase.js';
 
-  // MRG HOMEPAGE ACCOUNT
+// MRG HOMEPAGE ACCOUNT
 async function loadHomeAccount() {
   const accountArea = document.getElementById('mrgAccountArea');
   const accountName = document.getElementById('mrgAccountName');
+
+  const homeProfilePhoto = document.getElementById('mrgHomeProfilePhoto');
+
+// Gambar default
+homeProfilePhoto.src = 'mrg-logo.png';
 
   loadAccountMenu(null);
 
@@ -3544,9 +3555,29 @@ async function loadHomeAccount() {
     return;
   }
 
-  // PAPAR NAMA AKAUN
+  // PAPAR IGN PLAYER
   if (profile.role === 'player') {
-    accountName.textContent = profile.player_name || 'PLAYER';
+
+    const { data: player, error: playerError } = await supabase
+   .from('players')
+.select('ign, photo_url')
+      .ilike('player_name', profile.player_name.trim())
+      .maybeSingle();
+
+    if (playerError) {
+      console.log('Homepage IGN Error:', playerError.message);
+    }
+
+    accountName.textContent =
+      player?.ign || 'PLAYER';
+
+      // PAPAR GAMBAR PROFIL PLAYER
+if (player?.photo_url) {
+  homeProfilePhoto.src = player.photo_url;
+} else {
+  homeProfilePhoto.src = 'mrg-logo.png';
+}
+
   } else if (profile.role === 'admin') {
     accountName.textContent = profile.player_name || 'MRG ADMIN';
   }
@@ -3556,15 +3587,21 @@ async function loadHomeAccount() {
 
   loadAccountMenu(profile.role);
 }
+
 loadHomeAccount();
 
+loadHomeRoster();
+
+loadHomeAccount();
+
+// MRG HOMEPAGE ROSTER
 async function loadHomeRoster() {
   const mobileRoster = document.getElementById('homeMobileRoster');
   const consoleRoster = document.getElementById('homeConsoleRoster');
 
   const { data: players, error } = await supabase
     .from('players')
-  .select('ign, player_name, platform, photo_url, wins, losses, draws')
+    .select('ign, player_name, platform, photo_url, wins, losses, draws')
     .order('player_name');
 
   if (error) {
@@ -3579,88 +3616,86 @@ async function loadHomeRoster() {
 
   players.forEach(player => {
     const card = document.createElement('div');
-card.className = 'roster-card';
+    card.className = 'roster-card';
 
-const cardInner = document.createElement('div');
-cardInner.className = 'roster-card-inner';
+    const cardInner = document.createElement('div');
+    cardInner.className = 'roster-card-inner';
 
-const cardFront = document.createElement('div');
-cardFront.className = 'roster-card-front';
+    const cardFront = document.createElement('div');
+    cardFront.className = 'roster-card-front';
 
-const cardBack = document.createElement('div');
-cardBack.className = 'roster-card-back';
+    const cardBack = document.createElement('div');
+    cardBack.className = 'roster-card-back';
 
-if (player.photo_url) {
-  const photoFrame = document.createElement('div');
-  photoFrame.className = 'roster-photo-frame';
+    if (player.photo_url) {
+      const photoFrame = document.createElement('div');
+      photoFrame.className = 'roster-photo-frame';
 
-  const photo = document.createElement('img');
-  photo.src = player.photo_url;
-  photo.alt = player.ign || 'MRG Player';
+      const photo = document.createElement('img');
+      photo.src = player.photo_url;
+      photo.alt = player.ign || 'MRG Player';
 
-  photoFrame.appendChild(photo);
-  cardFront.appendChild(photoFrame);
-}
+      photoFrame.appendChild(photo);
+      cardFront.appendChild(photoFrame);
+    }
 
-const platformLabel = document.createElement('span');
-platformLabel.className = 'roster-platform';
-platformLabel.textContent = player.platform || 'MRG PLAYER';
-cardFront.appendChild(platformLabel);
+    const platformLabel = document.createElement('span');
+    platformLabel.className = 'roster-platform';
+    platformLabel.textContent = player.platform || 'MRG PLAYER';
+    cardFront.appendChild(platformLabel);
 
-const ign = document.createElement('h3');
-ign.textContent = player.ign || player.player_name;
-cardFront.appendChild(ign);
-const wins = Number(player.wins) || 0;
-const losses = Number(player.losses) || 0;
-const draws = Number(player.draws) || 0;
+    const ign = document.createElement('h3');
+    ign.textContent = player.ign || player.player_name;
+    cardFront.appendChild(ign);
 
-const totalMatches = wins + losses + draws;
+    const wins = Number(player.wins) || 0;
+    const losses = Number(player.losses) || 0;
+    const draws = Number(player.draws) || 0;
+    const totalMatches = wins + losses + draws;
 
-const winRate = totalMatches > 0
-  ? (wins / totalMatches) * 100
-  : 0;
+    const winRate = totalMatches > 0
+      ? (wins / totalMatches) * 100
+      : 0;
 
-if (winRate >= 65) {
-  const eliteBadge = document.createElement('span');
-  eliteBadge.className = 'roster-elite-badge';
-  eliteBadge.textContent = '✦ BEST PLAYER ';
-  cardFront.appendChild(eliteBadge);
-}
+    if (winRate >= 65) {
+      const eliteBadge = document.createElement('span');
+      eliteBadge.className = 'roster-elite-badge';
+      eliteBadge.textContent = '✦ BEST PLAYER';
+      cardFront.appendChild(eliteBadge);
+    }
 
-const backTitle = document.createElement('h3');
-backTitle.innerHTML = 'PLAYER<br>PROFILE';
-cardBack.appendChild(backTitle);
+    const backTitle = document.createElement('h3');
+    backTitle.innerHTML = 'PLAYER<br>PROFILE';
+    cardBack.appendChild(backTitle);
 
-const teamLabel = document.createElement('span');
-teamLabel.textContent = 'MRG ESPORTS';
-teamLabel.style.color = '#bfc0c5';
-teamLabel.style.fontSize = '9px';
-teamLabel.style.fontWeight = '900';
-teamLabel.style.letterSpacing = '3px';
-teamLabel.style.marginBottom = '18px';
-teamLabel.style.opacity = '0.85';
-teamLabel.style.textAlign = 'center';
+    const teamLabel = document.createElement('span');
+    teamLabel.textContent = 'MRG ESPORTS';
+    teamLabel.style.color = '#bfc0c5';
+    teamLabel.style.fontSize = '9px';
+    teamLabel.style.fontWeight = '900';
+    teamLabel.style.letterSpacing = '3px';
+    teamLabel.style.marginBottom = '18px';
+    teamLabel.style.opacity = '0.85';
+    teamLabel.style.textAlign = 'center';
+    cardBack.appendChild(teamLabel);
 
-cardBack.appendChild(teamLabel);
+    const playerName = document.createElement('p');
+    playerName.textContent = 'NAME: ' + (player.player_name || '-');
+    cardBack.appendChild(playerName);
 
-const playerName = document.createElement('p');
-playerName.textContent = 'NAME: ' + (player.player_name || '-');
-cardBack.appendChild(playerName);
+    const playerPlatform = document.createElement('p');
+    playerPlatform.textContent = 'PLATFORM: ' + (player.platform || '-');
+    cardBack.appendChild(playerPlatform);
 
-const playerPlatform = document.createElement('p');
-playerPlatform.textContent = 'PLATFORM: ' + (player.platform || '-');
-cardBack.appendChild(playerPlatform);
+    cardInner.appendChild(cardFront);
+    cardInner.appendChild(cardBack);
+    card.appendChild(cardInner);
 
-cardInner.appendChild(cardFront);
-cardInner.appendChild(cardBack);
-card.appendChild(cardInner);
-
-card.addEventListener('click', (event) => {
-  event.preventDefault();
-  event.stopPropagation();
-
-  card.classList.toggle('flipped');
-});
+    card.addEventListener('click', event => {
+      event.preventDefault();
+      event.stopPropagation();
+      card.classList.toggle('flipped');
+    });
 
     if (player.platform === 'Mobile') {
       mobileRoster.appendChild(card);
@@ -3678,7 +3713,10 @@ card.addEventListener('click', (event) => {
   }
 }
 
+// PANGGIL HOMEPAGE ROSTER
 loadHomeRoster();
+
+// MRG HOMEPAGE MONTHLY RANKING
 
 // MRG HOMEPAGE MONTHLY RANKING
 async function loadHomeRanking(selectedMonth = null) {
@@ -4094,6 +4132,16 @@ if (action === 'results') {
 
 if (action === 'rankings') {
   window.location.href = 'manage-rankings.html';
+  return;
+}
+
+if (action === 'tournaments') {
+  window.location.href = 'manage-tournaments.html';
+  return;
+}
+
+if (action === 'announcements') {
+  window.location.href = 'manage-announcements.html';
   return;
 }
 

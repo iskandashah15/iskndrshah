@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MRG | Manage Tournaments</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px 15px;
+  min-height: 100vh;
+  background: radial-gradient(circle at top, #35000d, #080808 60%);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.tournament-admin {
+  max-width: 850px;
+  margin: 30px auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.header h1 {
+  color: #ff2448;
+  letter-spacing: 2px;
+}
+
+.header p {
+  color: #999;
+  font-size: 13px;
+}
+
+.tournament-card {
+  background: linear-gradient(145deg, #1b1b21, #0d0d10);
+  border: 1px solid #4b1722;
+  border-left: 4px solid #e50925;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.tournament-card img {
+  width: 150px;
+  height: 120px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 18px;
+  padding: 10px;
+  background: #09090d;
+  border: 1px solid #383038;
+  border-radius: 10px;
+}
+
+.tournament-card h3 {
+  color: #ff405c;
+  text-align: center;
+  letter-spacing: 1px;
+  overflow-wrap: anywhere;
+}
+
+.tournament-card .delete-btn {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  transition: .2s ease;
+}
+
+.tournament-card .delete-btn:hover {
+  background: #e50925;
+  box-shadow: 0 0 15px rgba(229, 9, 37, .35);
+}
+
+.tournament-card h3 {
+  color: #ff405c;
+}
+
+.form-card {
+  background: #151519;
+  border: 1px solid #4b1722;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+}
+
+.form-card input {
+  width: 100%;
+  padding: 13px;
+  margin: 10px 0;
+  border-radius: 8px;
+  border: 1px solid #444;
+  background: #101014;
+  color: white;
+}
+
+.form-card button,
+.delete-btn {
+  padding: 12px 18px;
+  border: none;
+  border-radius: 7px;
+  background: #b00025;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#tournamentMessage {
+  text-align: center;
+  color: #ff405c;
+}
+
+.back-link {
+  display: block;
+  text-align: center;
+  margin-top: 25px;
+  color: #aaa;
+  text-decoration: none;
+}
+
+@media (max-width: 500px) {
+  .tournament-admin {
+    margin-top: 15px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="tournament-admin">
+
+  <div class="header">
+    <h1>MRG TOURNAMENT MANAGEMENT</h1>
+    <p>ADMIN CONTROL PANEL</p>
+  </div>
+
+  <div class="form-card">
+    <h3>ADD NEW TOURNAMENT</h3>
+
+    <form id="tournamentForm">
+      <input
+        type="text"
+        id="tournamentName"
+        placeholder="Tournament Name"
+        required
+      >
+
+      <input
+        type="file"
+        id="tournamentLogo"
+        accept="image/*"
+        required
+      >
+
+      <button type="submit">ADD TOURNAMENT</button>
+    </form>
+  </div>
+
+  <p id="tournamentMessage">Memuatkan kejohanan...</p>
+
+  <div id="tournamentList"></div>
+
+  <a href="index.html" class="back-link">
+    ← Kembali ke Homepage
+  </a>
+
+</main>
+
+<script type="module">
+import { supabase } from './supabase.js';
+
+// ADMIN ACCESS CHECK
+const { data: { user }, error } = await supabase.auth.getUser();
+
+if (error || !user) {
+  window.location.href = 'signup.html';
+} else {
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+
+  if (profileError || !profile || profile.role !== 'admin') {
+    alert('Akses Admin sahaja!');
+    window.location.href = 'index.html';
+  } else {
+    loadTournaments();
+  }
+}
+
+// LOAD TOURNAMENTS
+async function loadTournaments() {
+  const list = document.getElementById('tournamentList');
+  const message = document.getElementById('tournamentMessage');
+
+  message.textContent = 'Memuatkan kejohanan...';
+  list.innerHTML = '';
+
+  const { data: tournaments, error } = await supabase
+    .from('tournaments')
+    .select('*')
+    .order('created_at', { ascending: false });
+
+  if (error) {
+    message.textContent = 'Ralat: ' + error.message;
+    return;
+  }
+
+  message.textContent = '';
+
+  if (!tournaments || tournaments.length === 0) {
+    message.textContent = 'Tiada kejohanan buat masa ini.';
+    return;
+  }
+
+  tournaments.forEach(tournament => {
+    const card = document.createElement('div');
+    card.className = 'tournament-card';
+
+    const image = document.createElement('img');
+    image.src = tournament.logo_url;
+    image.alt = tournament.tournament_name;
+
+    const title = document.createElement('h3');
+    title.textContent = tournament.tournament_name;
+
+    const deleteBtn = document.createElement('button');
+    deleteBtn.className = 'delete-btn';
+    deleteBtn.textContent = 'DELETE';
+
+    deleteBtn.addEventListener('click', async () => {
+      if (!confirm('Padam kejohanan ini?')) return;
+
+      const { error } = await supabase
+        .from('tournaments')
+        .delete()
+        .eq('id', tournament.id);
+
+      if (error) {
+        alert('Gagal padam: ' + error.message);
+        return;
+      }
+
+      alert('Kejohanan berjaya dipadam!');
+      loadTournaments();
+    });
+
+    card.append(image, title, deleteBtn);
+    list.appendChild(card);
+  });
+}
+
+// ADD NEW TOURNAMENT
+const tournamentForm = document.getElementById('tournamentForm');
+
+tournamentForm.addEventListener('submit', async (event) => {
+  event.preventDefault();
+
+  const message = document.getElementById('tournamentMessage');
+  const name = document.getElementById('tournamentName').value.trim();
+  const file = document.getElementById('tournamentLogo').files[0];
+
+  if (!name || !file) {
+    alert('Sila masukkan nama dan logo kejohanan.');
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    alert('Fail mestilah dalam format gambar.');
+    return;
+  }
+
+  message.textContent = 'Sedang memuat naik logo...';
+
+  const extension = file.name.split('.').pop().toLowerCase();
+  const fileName = Date.now() + '_tournament.' + extension;
+
+  // UPLOAD LOGO
+  const { error: uploadError } = await supabase
+    .storage
+    .from('tournament-logos')
+    .upload(fileName, file, {
+      contentType: file.type,
+      upsert: false
+    });
+
+  if (uploadError) {
+    message.textContent = 'Gagal upload logo: ' + uploadError.message;
+    return;
+  }
+
+  // GET PUBLIC URL
+  const { data: logoData } = supabase
+    .storage
+    .from('tournament-logos')
+    .getPublicUrl(fileName);
+
+  // SAVE TO DATABASE
+  const { error: insertError } = await supabase
+    .from('tournaments')
+    .insert({
+      tournament_name: name,
+      logo_url: logoData.publicUrl
+    });
+
+  if (insertError) {
+    await supabase.storage
+      .from('tournament-logos')
+      .remove([fileName]);
+
+    message.textContent = 'Gagal simpan: ' + insertError.message;
+    return;
+  }
+
+  message.textContent = 'Tournament berjaya ditambah!';
+
+  tournamentForm.reset();
+  await loadTournaments();
+});
+</script>
+
+</body>
+</html>
