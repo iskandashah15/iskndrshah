@@ -1439,6 +1439,86 @@ box-sizing: border-box;
   font-size: 17px;
   font-weight: 900;
 }
+
+/* MRG ESPORTS LIVE ANNOUNCEMENT */
+.mrg-announcement-panel {
+  position: fixed;
+  top: 120px;
+  right: 20px;
+  width: 310px;
+  max-width: calc(100vw - 30px);
+  z-index: 9999;
+  background: linear-gradient(145deg, #1b1b21, #09090d);
+  border: 1px solid #a51630;
+  border-left: 4px solid #ff2448;
+  border-radius: 12px;
+  padding: 17px;
+  box-shadow: 0 8px 35px rgba(0,0,0,.65),
+              0 0 18px rgba(229,9,37,.2);
+  animation: mrgAnnouncementIn .4s ease;
+}
+
+.mrg-announcement-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #39202a;
+}
+
+.mrg-announcement-live {
+  color: #ff405c;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+#mrgAnnouncementClose {
+  background: transparent;
+  border: none;
+  color: #aaa;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+#mrgAnnouncementClose:hover {
+  color: #ff2448;
+}
+
+.mrg-announcement-content h3 {
+  color: white;
+  font-size: 16px;
+  margin: 14px 0 8px;
+  overflow-wrap: anywhere;
+}
+
+.mrg-announcement-content p {
+  color: #bbb;
+  font-size: 13px;
+  line-height: 1.7;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+@keyframes mrgAnnouncementIn {
+  from {
+    opacity: 0;
+    transform: translateX(35px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .mrg-announcement-panel {
+    top: 100px;
+    right: 12px;
+    width: 285px;
+  }
+}
 </style>
 
 <style>
@@ -4235,6 +4315,19 @@ if (mrgMenuBtn) {
 
 </section>
 
+<!-- MRG ESPORTS LIVE NOTIFICATION -->
+<div id="mrgAnnouncementPanel" class="mrg-announcement-panel" style="display:none;">
+  <div class="mrg-announcement-top">
+    <span class="mrg-announcement-live">MRG LIVE</span>
+    <button type="button" id="mrgAnnouncementClose" aria-label="Tutup notification">×</button>
+  </div>
+
+  <div class="mrg-announcement-content">
+    <h3 id="mrgAnnouncementTitle"></h3>
+    <p id="mrgAnnouncementText"></p>
+  </div>
+</div>
+
 <!-- MRG ESPORTS FOOTER -->
 <footer class="mrg-footer">
   <div class="footer-logo">
@@ -4340,5 +4433,56 @@ Terima kasih!`;
 }
   });
 });
+</script>
+<script type="module">
+import { supabase } from './supabase.js';
+
+// MRG HOMEPAGE ANNOUNCEMENT
+async function loadMRGAnnouncement() {
+  const panel = document.getElementById('mrgAnnouncementPanel');
+  const title = document.getElementById('mrgAnnouncementTitle');
+  const message = document.getElementById('mrgAnnouncementText');
+  const closeBtn = document.getElementById('mrgAnnouncementClose');
+
+  if (!panel || !title || !message || !closeBtn) return;
+
+  const { data: { user }, error: authError } =
+    await supabase.auth.getUser();
+
+  // Papar kepada Player sahaja
+  if (authError || !user) return;
+
+  const { data: profile, error: profileError } = await supabase
+    .from('profiles')
+    .select('role')
+    .eq('id', user.id)
+    .single();
+
+  if (profileError || profile?.role !== 'player') return;
+
+  const { data: announcements, error } = await supabase
+    .from('announcements')
+    .select('id, title, message, created_at')
+    .order('created_at', { ascending: false })
+    .limit(1);
+
+  if (error) {
+    console.log('Announcement Error:', error.message);
+    return;
+  }
+
+  if (!announcements || announcements.length === 0) return;
+
+  title.textContent = announcements[0].title;
+  message.textContent = announcements[0].message;
+
+  panel.style.display = 'block';
+
+  closeBtn.addEventListener('click', function() {
+    panel.style.display = 'none';
+  });
+}
+
+loadMRGAnnouncement();
 </script>
 </html>
